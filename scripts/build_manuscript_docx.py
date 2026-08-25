@@ -286,6 +286,16 @@ def carry_over_section2(src: Path) -> list[str]:
     # single out Tanjung Priok, so the sentence is narrowed to what the source
     # supports.
     SOURCE_REBASE = [
+        # The Lincke and Hinkel entry named a title with no record anywhere and
+        # a DOI belonging to a different paper. The sentence describes coastal
+        # protection appraisal under sea-level rise uncertainty across
+        # scenarios, which is Lincke and Hinkel (2018).
+        ("Lincke and Hinkel (2021) applied probabilistic sea level rise "
+         "projections to coastal adaptation analysis across socio economic "
+         "scenarios",
+         "Lincke and Hinkel (2018) applied probabilistic sea level rise "
+         "projections to coastal protection appraisal across scenarios"),
+
         ('Ng et al. (2013) and Yang et al. (2026) examined climate adaptation for Australian and Asian ports, recommending integrated coastal protection combined with operational resilience measures.',
          'Ng et al. (2013) examined climate adaptation for Australian ports, recommending integrated coastal protection combined with operational resilience measures.'),
         (' Tsuchiya et al. (2024) further argued that Monte Carlo simulation across parameter ranges is essential for robust adaptation decision making under deep uncertainty.',
@@ -939,7 +949,7 @@ def add_methods(b: Builder, d: Data):
     b.p(
         "Inference uses the restricted wild cluster bootstrap with Webb "
         "six-point weights and 9,999 replications (Cameron et al., 2008; Webb, "
-        "2014; Roodman et al., 2019). With six buyer countries the conventional "
+        "2023; Roodman et al., 2019). With six buyer countries the conventional "
         "cluster-robust sandwich estimator is severely biased, and Rademacher "
         "weights admit only 64 distinct draws at that cluster count."
     )
