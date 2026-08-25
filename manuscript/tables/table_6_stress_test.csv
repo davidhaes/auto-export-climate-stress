@@ -1,0 +1,11 @@
+Shock scenario,Type,Duration (days),Direct loss (USD M),Multiplier central,Total loss central (USD M),Total loss P5 (USD M),Total loss P95 (USD M)
+port priok close 7d,port closure,7,177.8,2.5,444.5,284.0,604.1
+port priok close 14d,port closure,14,355.6,2.5,889.0,576.3,1213.4
+port priok close 30d,port closure,30,762.0,2.5,1904.9,1214.8,2590.5
+port patimban close 14d,port closure,14,79.1,2.5,197.9,126.9,269.0
+plant flood kiic,plant flood,14,170.3,1.8,306.6,216.1,410.2
+plant flood mm2100,plant flood,14,97.9,1.8,176.3,123.7,236.3
+compound buyer phl vnm,demand shock,30,161.8,1.5,242.7,184.8,316.5
+compound priok plus phl,compound event,14,407.8,3.0,1223.4,852.7,1595.2
+corridor priok disrupt 7d,corridor disruption,7,85.8,1.6,137.3,107.3,184.5
+corridor patimban disrupt 7d,corridor disruption,7,16.7,1.6,26.7,20.8,36.0

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or its outputs, please cite as below."
+title: "Climate Stress Test of the Indonesian Automotive Export Supply Chain"
+abstract: >
+  Multi-node, multi-hazard, multi-scenario climate stress test of the Indonesian
+  automotive export supply chain from plant clusters in Karawang and Bekasi,
+  through Tanjung Priok and Patimban ports, to top buyer countries, under
+  IPCC RCP 4.5 and 8.5 to 2050.
+authors:
+  - family-names: "Simangunsong"
+    given-names: "David"
+type: software
+license: MIT
+keywords:
+  - climate risk
+  - supply chain
+  - automotive
+  - Indonesia
+  - IPCC scenarios
+  - stress test
+version: "0.1.0"
+date-released: 2026-06-21

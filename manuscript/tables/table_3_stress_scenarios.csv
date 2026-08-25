@@ -1,0 +1,9 @@
+Shock,Type,Duration,Mechanism,Return period (yr)
+port_priok_close_7d,Port closure,7 days,Tanjung Priok port disabled,10
+port_priok_close_14d,Port closure,14 days,Tanjung Priok port disabled,20
+port_priok_close_30d,Port closure,30 days,Tanjung Priok port disabled,50
+port_patimban_close_14d,Port closure,14 days,Patimban port disabled,25
+plant_flood_kiic,Plant flood,14 days,KIIC capacity reduced to 40%,15
+plant_flood_mm2100,Plant flood,14 days,MM2100 capacity reduced to 40%,15
+compound_buyer_phl_vnm,Demand shock,30 days,PHL and VNM demand reduced 30%,30
+compound_priok_plus_phl,Compound,14 days,Tanjung Priok closure + PHL demand reduction,50

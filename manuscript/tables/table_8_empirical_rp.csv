@@ -1,0 +1,7 @@
+Severity tier,Events 2015-2025,Year span,Empirical RP (yr)
+Any disaster (AOI region),47,11,0.23
+Flood only,43,11,0.26
+"Minor (<10 deaths, <10k affected)",11,11,1.0
+Moderate (10+ deaths OR 10k+ affected),26,11,0.42
+Major (50+ deaths OR 100k+ affected),9,11,1.22
+Catastrophic (100+ deaths OR 500k+ affected),1,11,11.0

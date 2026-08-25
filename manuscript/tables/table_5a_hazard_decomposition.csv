@@ -1,0 +1,43 @@
+node,scenario,horizon,Coastal flood,Heat TXx,R95p precipitation,Riverine flood
+KIIC plant,baseline,0,0.0,0.524,0.0,0.0
+KIIC plant,rcp45,2030,0.0,0.354,0.0,0.0
+KIIC plant,rcp45,2040,0.0,0.57,0.0,0.0
+KIIC plant,rcp45,2050,0.0,0.67,0.023,0.0
+KIIC plant,rcp85,2030,0.0,0.548,0.0,0.0
+KIIC plant,rcp85,2040,0.0,0.809,0.0,0.0
+KIIC plant,rcp85,2050,0.0,0.89,0.017,0.0
+MM2100 plant,baseline,0,0.0,0.524,0.0,0.0
+MM2100 plant,rcp45,2030,0.0,0.354,0.0,0.0
+MM2100 plant,rcp45,2040,0.0,0.57,0.0,0.0
+MM2100 plant,rcp45,2050,0.0,0.67,0.023,0.0
+MM2100 plant,rcp85,2030,0.0,0.548,0.0,0.0
+MM2100 plant,rcp85,2040,0.0,0.809,0.0,0.0
+MM2100 plant,rcp85,2050,0.0,0.89,0.017,0.0
+Patimban corridor,baseline,0,0.0,0.504,0.0,0.099
+Patimban corridor,rcp45,2030,0.0,0.347,0.0,0.091
+Patimban corridor,rcp45,2040,0.0,0.562,0.0,0.093
+Patimban corridor,rcp45,2050,0.0,0.665,0.0,0.095
+Patimban corridor,rcp85,2030,0.0,0.537,0.0,0.103
+Patimban corridor,rcp85,2040,0.0,0.792,0.0,0.104
+Patimban corridor,rcp85,2050,0.0,0.886,0.0,0.104
+Patimban port,baseline,0,0.169,0.0,0.0,0.039
+Patimban port,rcp45,2030,0.203,0.0,0.0,0.039
+Patimban port,rcp45,2040,0.216,0.0,0.0,0.042
+Patimban port,rcp45,2050,0.229,0.0,0.0,0.046
+Patimban port,rcp85,2030,0.204,0.0,0.0,0.057
+Patimban port,rcp85,2040,0.22,0.0,0.0,0.06
+Patimban port,rcp85,2050,0.236,0.0,0.0,0.063
+Priok corridor,baseline,0,0.0,0.503,0.0,0.568
+Priok corridor,rcp45,2030,0.0,0.336,0.0,0.225
+Priok corridor,rcp45,2040,0.0,0.548,0.0,0.233
+Priok corridor,rcp45,2050,0.0,0.655,0.0,0.242
+Priok corridor,rcp85,2030,0.0,0.527,0.0,0.276
+Priok corridor,rcp85,2040,0.0,0.79,0.0,0.273
+Priok corridor,rcp85,2050,0.0,0.869,0.0,0.271
+Tanjung Priok port,baseline,0,0.399,0.3,0.0,0.568
+Tanjung Priok port,rcp45,2030,0.471,0.158,0.0,0.225
+Tanjung Priok port,rcp45,2040,0.496,0.341,0.0,0.233
+Tanjung Priok port,rcp45,2050,0.521,0.503,0.0,0.242
+Tanjung Priok port,rcp85,2030,0.471,0.326,0.0,0.276
+Tanjung Priok port,rcp85,2040,0.499,0.612,0.0,0.273
+Tanjung Priok port,rcp85,2050,0.527,0.675,0.0,0.271

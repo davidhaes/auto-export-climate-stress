@@ -1,0 +1,7 @@
+Node,Measure,Capex range (USD M),Risk reduction range,Source (capex),Source (effectiveness)
+Tanjung Priok (port),Elevation and surge protection,80-250,0.30-0.60,Hallegatte et al. (2019),Aerts et al. (2014)
+Patimban (port),Elevation and surge protection,30-150,0.30-0.60,Hallegatte et al. (2019),Aerts et al. (2014)
+KIIC (plant),Estate-wide drainage and floodgates,7-63,0.20-0.45,Aerts et al. (2018),Jongman (2018)
+MM2100 (plant),Estate-wide drainage and floodgates,4-36,0.20-0.45,Aerts et al. (2018),Jongman (2018)
+Corridor Priok,Alternative route capacity,3-15,0.10-0.35,Verschuur et al. (2023),Verschuur et al. (2023)
+Corridor Patimban,Alternative route capacity,3-15,0.10-0.35,Verschuur et al. (2023),Verschuur et al. (2023)

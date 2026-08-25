@@ -1,0 +1,169 @@
+# Raw Data Manifest
+
+Filled progressively in GRUP 3.
+- `data\aoi\plant_cluster.geojson` | plant_cluster_kabupaten | GADM 4.1 | coverage: static, GADM 4.1 release 2022 | resolution: vector polygon
+- `data\aoi\port_tanjung_priok.geojson` | port_tanjung_priok | Pelindo/KSOP | coverage: static | resolution: 0.02 deg envelope
+- `data\aoi\port_patimban.geojson` | port_patimban | Pelindo/KSOP | coverage: static | resolution: 0.02 deg envelope
+- `data\aoi\corridor_priok.geojson` | corridor_priok | derived geodesic | coverage: static | resolution: 1 km buffer
+- `data\aoi\corridor_patimban.geojson` | corridor_patimban | derived geodesic | coverage: static | resolution: 1 km buffer
+- `data\raw\aqueduct\riverine_baseline_rp100_aoi.tif` | aqueduct_riverine_baseline_rp100 | WRI Aqueduct v2 | coverage: scenario=baseline, year=rp100, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp45_2030_rp100_aoi.tif` | aqueduct_riverine_rcp45_2030_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp85_2030_rp100_aoi.tif` | aqueduct_riverine_rcp85_2030_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp45_2050_rp100_aoi.tif` | aqueduct_riverine_rcp45_2050_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp85_2050_rp100_aoi.tif` | aqueduct_riverine_rcp85_2050_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_baseline_rp100_aoi.tif` | aqueduct_coastal_baseline_rp100 | WRI Aqueduct v2 | coverage: scenario=baseline, year=rp100, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2030_rp100_aoi.tif` | aqueduct_coastal_rcp45_2030_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2030_rp100_aoi.tif` | aqueduct_coastal_rcp85_2030_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2050_rp100_aoi.tif` | aqueduct_coastal_rcp45_2050_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2050_rp100_aoi.tif` | aqueduct_coastal_rcp85_2050_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\aoi\plant_cluster.geojson` | plant_cluster_kabupaten | geoBoundaries v6 (William & Mary University, sourced from BPS Indonesia) | coverage: static, geoBoundaries v6 | resolution: vector polygon
+- `data\aoi\port_tanjung_priok.geojson` | port_tanjung_priok | Pelindo/KSOP | coverage: static | resolution: 0.02 deg envelope
+- `data\aoi\port_patimban.geojson` | port_patimban | Pelindo/KSOP | coverage: static | resolution: 0.02 deg envelope
+- `data\aoi\corridor_priok.geojson` | corridor_priok | derived geodesic | coverage: static | resolution: 1 km buffer
+- `data\aoi\corridor_patimban.geojson` | corridor_patimban | derived geodesic | coverage: static | resolution: 1 km buffer
+- `data\raw\aqueduct\riverine_baseline_rp100_aoi.tif` | aqueduct_riverine_baseline_rp100 | WRI Aqueduct v2 | coverage: scenario=baseline, year=rp100, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp45_2030_rp100_aoi.tif` | aqueduct_riverine_rcp45_2030_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp85_2030_rp100_aoi.tif` | aqueduct_riverine_rcp85_2030_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp45_2050_rp100_aoi.tif` | aqueduct_riverine_rcp45_2050_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp85_2050_rp100_aoi.tif` | aqueduct_riverine_rcp85_2050_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_baseline_rp100_aoi.tif` | aqueduct_coastal_baseline_rp100 | WRI Aqueduct v2 | coverage: scenario=baseline, year=rp100, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2030_rp100_aoi.tif` | aqueduct_coastal_rcp45_2030_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2030_rp100_aoi.tif` | aqueduct_coastal_rcp85_2030_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2050_rp100_aoi.tif` | aqueduct_coastal_rcp45_2050_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2050_rp100_aoi.tif` | aqueduct_coastal_rcp85_2050_rp100 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\era5_land\2m_temperature_2015.nc` | era5_land_2m_temperature_2015 | ERA5-Land | coverage: 2015-01 to 2015-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2016.nc` | era5_land_2m_temperature_2016 | ERA5-Land | coverage: 2016-01 to 2016-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2017.nc` | era5_land_2m_temperature_2017 | ERA5-Land | coverage: 2017-01 to 2017-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2018.nc` | era5_land_2m_temperature_2018 | ERA5-Land | coverage: 2018-01 to 2018-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2019.nc` | era5_land_2m_temperature_2019 | ERA5-Land | coverage: 2019-01 to 2019-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2020.nc` | era5_land_2m_temperature_2020 | ERA5-Land | coverage: 2020-01 to 2020-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2021.nc` | era5_land_2m_temperature_2021 | ERA5-Land | coverage: 2021-01 to 2021-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2022.nc` | era5_land_2m_temperature_2022 | ERA5-Land | coverage: 2022-01 to 2022-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2023.nc` | era5_land_2m_temperature_2023 | ERA5-Land | coverage: 2023-01 to 2023-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2024.nc` | era5_land_2m_temperature_2024 | ERA5-Land | coverage: 2024-01 to 2024-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2025.nc` | era5_land_2m_temperature_2025 | ERA5-Land | coverage: 2025-01 to 2025-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2015.nc` | era5_land_total_precipitation_2015 | ERA5-Land | coverage: 2015-01 to 2015-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2016.nc` | era5_land_total_precipitation_2016 | ERA5-Land | coverage: 2016-01 to 2016-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2017.nc` | era5_land_total_precipitation_2017 | ERA5-Land | coverage: 2017-01 to 2017-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2018.nc` | era5_land_total_precipitation_2018 | ERA5-Land | coverage: 2018-01 to 2018-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2019.nc` | era5_land_total_precipitation_2019 | ERA5-Land | coverage: 2019-01 to 2019-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2020.nc` | era5_land_total_precipitation_2020 | ERA5-Land | coverage: 2020-01 to 2020-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2021.nc` | era5_land_total_precipitation_2021 | ERA5-Land | coverage: 2021-01 to 2021-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2022.nc` | era5_land_total_precipitation_2022 | ERA5-Land | coverage: 2022-01 to 2022-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2023.nc` | era5_land_total_precipitation_2023 | ERA5-Land | coverage: 2023-01 to 2023-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2024.nc` | era5_land_total_precipitation_2024 | ERA5-Land | coverage: 2024-01 to 2024-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2025.nc` | era5_land_total_precipitation_2025 | ERA5-Land | coverage: 2025-01 to 2025-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\coastal_risk\coastal_risk_indicators.csv` | coastal_risk_indicators | Kulp & Strauss (2019), Nature Communications; Climate Central CoastalDEM | coverage: by 2050 under RCP 4.5 and 8.5 | resolution: 30m (CoastalDEM) for port elevations; national-level for population metrics
+- `data\raw\cmip6\TXx_annual_rcp45_2030.tif` | cmip6_TXx_annual_rcp45_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2030.tif` | cmip6_R95p_annual_rcp45_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp45_2040.tif` | cmip6_TXx_annual_rcp45_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2040.tif` | cmip6_R95p_annual_rcp45_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp45_2050.tif` | cmip6_TXx_annual_rcp45_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2050.tif` | cmip6_R95p_annual_rcp45_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp85_2030.tif` | cmip6_TXx_annual_rcp85_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2030.tif` | cmip6_R95p_annual_rcp85_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp85_2040.tif` | cmip6_TXx_annual_rcp85_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2040.tif` | cmip6_R95p_annual_rcp85_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp85_2050.tif` | cmip6_TXx_annual_rcp85_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2050.tif` | cmip6_R95p_annual_rcp85_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\coastal_risk\coastal_risk_indicators.csv` | coastal_risk_indicators | Kulp & Strauss (2019), Nature Communications; Climate Central CoastalDEM | coverage: by 2050 under RCP 4.5 and 8.5 | resolution: 30m (CoastalDEM) for port elevations; national-level for population metrics
+- `data\raw\trade\exports_id_to_buyers_monthly.csv` | indonesia_automotive_exports_monthly | UN Comtrade | coverage: 2015-01 to 2025-12 (subject to data availability) | resolution: country-level
+- `data\raw\ndgain\ndgain_buyer_countries.csv` | ndgain_buyer_countries | ND-GAIN | coverage: 2015 to 2024 (annual) | resolution: country-level
+- `data\raw\ndgain\ndgain_buyer_countries.csv` | ndgain_buyer_countries | ND-GAIN | coverage: 2015 to 2024 (annual) | resolution: country-level
+- `data\raw\aqueduct\riverine_rcp45_2030_rp100_aoi.tif` | aqueduct_riverine_rcp45_2030 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp45_2050_rp100_aoi.tif` | aqueduct_riverine_rcp45_2050 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp85_2030_rp100_aoi.tif` | aqueduct_riverine_rcp85_2030 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp85_2050_rp100_aoi.tif` | aqueduct_riverine_rcp85_2050 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_baseline_rp100_aoi.tif` | aqueduct_coastal_baseline_0 | WRI Aqueduct v2 | coverage: scenario=baseline, year=0, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2030_rp100_aoi.tif` | aqueduct_coastal_rcp45_2030 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2050_rp100_aoi.tif` | aqueduct_coastal_rcp45_2050 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2030_rp100_aoi.tif` | aqueduct_coastal_rcp85_2030 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2050_rp100_aoi.tif` | aqueduct_coastal_rcp85_2050 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\ndgain\ndgain_buyer_countries.csv` | ndgain_buyer_countries | ND-GAIN | coverage: 2015 to 2024 (annual) | resolution: country-level
+- `data\raw\aqueduct\riverine_rcp45_2030_rp100_aoi.tif` | aqueduct_riverine_rcp45_2030 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp45_2050_rp100_aoi.tif` | aqueduct_riverine_rcp45_2050 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp85_2030_rp100_aoi.tif` | aqueduct_riverine_rcp85_2030 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp85_2050_rp100_aoi.tif` | aqueduct_riverine_rcp85_2050 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_baseline_rp100_aoi.tif` | aqueduct_coastal_baseline_0 | WRI Aqueduct v2 | coverage: scenario=baseline, year=0, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2030_rp100_aoi.tif` | aqueduct_coastal_rcp45_2030 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2050_rp100_aoi.tif` | aqueduct_coastal_rcp45_2050 | WRI Aqueduct v2 | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2030_rp100_aoi.tif` | aqueduct_coastal_rcp85_2030 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2050_rp100_aoi.tif` | aqueduct_coastal_rcp85_2050 | WRI Aqueduct v2 | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_baseline_rp100_aoi.tif` | aqueduct_riverine_baseline_0 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=baseline, year=0, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_rcp45_2030_rp100_aoi.tif` | aqueduct_riverine_rcp45_2030 | WRI Aqueduct v2 (5-GCM ensemble) | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_baseline_rp100_aoi.tif` | aqueduct_riverine_baseline_0 | WRI Aqueduct v2 (WATCH) | coverage: scenario=baseline, year=0, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_baseline_rp100_aoi.tif` | aqueduct_coastal_baseline_0 | WRI Aqueduct v2 (coastal) | coverage: scenario=baseline, year=0, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2030_rp100_aoi.tif` | aqueduct_coastal_rcp45_2030 | WRI Aqueduct v2 (coastal) | coverage: scenario=rcp45, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp45_2050_rp100_aoi.tif` | aqueduct_coastal_rcp45_2050 | WRI Aqueduct v2 (coastal) | coverage: scenario=rcp45, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2030_rp100_aoi.tif` | aqueduct_coastal_rcp85_2030 | WRI Aqueduct v2 (coastal) | coverage: scenario=rcp85, year=2030, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\coastal_rcp85_2050_rp100_aoi.tif` | aqueduct_coastal_rcp85_2050 | WRI Aqueduct v2 (coastal) | coverage: scenario=rcp85, year=2050, return period=100yr | resolution: ~1 km
+- `data\raw\aqueduct\riverine_baseline_rp100_aoi.tif` | aqueduct_riverine_baseline_0 | WRI Aqueduct Floods v2 | coverage: scenario=baseline, year=0, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_baseline_rp100_aoi.tif` | aqueduct_coastal_baseline_0 | WRI Aqueduct Floods v2 | coverage: scenario=baseline, year=0, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\riverine_rcp45_2030_rp100_aoi.tif` | aqueduct_riverine_rcp45_2030 | WRI Aqueduct Floods v2 | coverage: scenario=rcp45, year=2030, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_rcp45_2030_rp100_aoi.tif` | aqueduct_coastal_rcp45_2030 | WRI Aqueduct Floods v2 | coverage: scenario=rcp45, year=2030, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\riverine_rcp45_2050_rp100_aoi.tif` | aqueduct_riverine_rcp45_2050 | WRI Aqueduct Floods v2 | coverage: scenario=rcp45, year=2050, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_rcp45_2050_rp100_aoi.tif` | aqueduct_coastal_rcp45_2050 | WRI Aqueduct Floods v2 | coverage: scenario=rcp45, year=2050, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\riverine_rcp85_2030_rp100_aoi.tif` | aqueduct_riverine_rcp85_2030 | WRI Aqueduct Floods v2 | coverage: scenario=rcp85, year=2030, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_rcp85_2030_rp100_aoi.tif` | aqueduct_coastal_rcp85_2030 | WRI Aqueduct Floods v2 | coverage: scenario=rcp85, year=2030, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\riverine_rcp85_2050_rp100_aoi.tif` | aqueduct_riverine_rcp85_2050 | WRI Aqueduct Floods v2 | coverage: scenario=rcp85, year=2050, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_rcp85_2050_rp100_aoi.tif` | aqueduct_coastal_rcp85_2050 | WRI Aqueduct Floods v2 | coverage: scenario=rcp85, year=2050, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\dibi\historical_disaster_events.csv` | historical_disaster_events_aoi | Curated from BNPB annual reports and published documentation | coverage: 2015-01 to 2025-01 (annual coverage may vary) | resolution: kabupaten-level point events
+- `data\raw\emdat\emdat_aoi_events.csv` | emdat_indonesia_2015_2025_aoi_filtered | EM-DAT (CRED/UCLouvain) | coverage: 2015-01 to 2025-12, annual coverage | resolution: country-level with province-level Admin Units where reported
+- `data\raw\cmip6\TXx_annual_rcp45_2030.tif` | cmip6_TXx_annual_rcp45_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2030.tif` | cmip6_R95p_annual_rcp45_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp45_2040.tif` | cmip6_TXx_annual_rcp45_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2040.tif` | cmip6_R95p_annual_rcp45_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp45_2050.tif` | cmip6_TXx_annual_rcp45_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2050.tif` | cmip6_R95p_annual_rcp45_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp85_2030.tif` | cmip6_TXx_annual_rcp85_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2030.tif` | cmip6_R95p_annual_rcp85_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp85_2040.tif` | cmip6_TXx_annual_rcp85_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2040.tif` | cmip6_R95p_annual_rcp85_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\TXx_annual_rcp85_2050.tif` | cmip6_TXx_annual_rcp85_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2050.tif` | cmip6_R95p_annual_rcp85_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\aqueduct\riverine_baseline_rp100_aoi.tif` | aqueduct_riverine_baseline_0 | WRI Aqueduct Floods v2 | coverage: scenario=baseline, year=0, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_baseline_rp100_aoi.tif` | aqueduct_coastal_baseline_0 | WRI Aqueduct Floods v2 | coverage: scenario=baseline, year=0, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\riverine_rcp45_2030_rp100_aoi.tif` | aqueduct_riverine_rcp45_2030 | WRI Aqueduct Floods v2 | coverage: scenario=rcp45, year=2030, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_rcp45_2030_rp100_aoi.tif` | aqueduct_coastal_rcp45_2030 | WRI Aqueduct Floods v2 | coverage: scenario=rcp45, year=2030, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\riverine_rcp45_2050_rp100_aoi.tif` | aqueduct_riverine_rcp45_2050 | WRI Aqueduct Floods v2 | coverage: scenario=rcp45, year=2050, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_rcp45_2050_rp100_aoi.tif` | aqueduct_coastal_rcp45_2050 | WRI Aqueduct Floods v2 | coverage: scenario=rcp45, year=2050, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\riverine_rcp85_2030_rp100_aoi.tif` | aqueduct_riverine_rcp85_2030 | WRI Aqueduct Floods v2 | coverage: scenario=rcp85, year=2030, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_rcp85_2030_rp100_aoi.tif` | aqueduct_coastal_rcp85_2030 | WRI Aqueduct Floods v2 | coverage: scenario=rcp85, year=2030, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\riverine_rcp85_2050_rp100_aoi.tif` | aqueduct_riverine_rcp85_2050 | WRI Aqueduct Floods v2 | coverage: scenario=rcp85, year=2050, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\aqueduct\coastal_rcp85_2050_rp100_aoi.tif` | aqueduct_coastal_rcp85_2050 | WRI Aqueduct Floods v2 | coverage: scenario=rcp85, year=2050, RP=100yr | resolution: 30 arc-seconds (~1 km)
+- `data\raw\coastal_risk\coastal_risk_indicators.csv` | coastal_risk_indicators | Kulp & Strauss (2019), Nature Communications; Climate Central CoastalDEM | coverage: by 2050 under RCP 4.5 and 8.5 | resolution: 30m (CoastalDEM) for port elevations; national-level for population metrics
+- `data\raw\era5_land\2m_temperature_2015.nc` | era5_land_2m_temperature_2015 | ERA5-Land | coverage: 2015-01 to 2015-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2016.nc` | era5_land_2m_temperature_2016 | ERA5-Land | coverage: 2016-01 to 2016-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2017.nc` | era5_land_2m_temperature_2017 | ERA5-Land | coverage: 2017-01 to 2017-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2018.nc` | era5_land_2m_temperature_2018 | ERA5-Land | coverage: 2018-01 to 2018-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2019.nc` | era5_land_2m_temperature_2019 | ERA5-Land | coverage: 2019-01 to 2019-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2020.nc` | era5_land_2m_temperature_2020 | ERA5-Land | coverage: 2020-01 to 2020-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2021.nc` | era5_land_2m_temperature_2021 | ERA5-Land | coverage: 2021-01 to 2021-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2022.nc` | era5_land_2m_temperature_2022 | ERA5-Land | coverage: 2022-01 to 2022-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2023.nc` | era5_land_2m_temperature_2023 | ERA5-Land | coverage: 2023-01 to 2023-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2024.nc` | era5_land_2m_temperature_2024 | ERA5-Land | coverage: 2024-01 to 2024-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\2m_temperature_2025.nc` | era5_land_2m_temperature_2025 | ERA5-Land | coverage: 2025-01 to 2025-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2015.nc` | era5_land_total_precipitation_2015 | ERA5-Land | coverage: 2015-01 to 2015-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2016.nc` | era5_land_total_precipitation_2016 | ERA5-Land | coverage: 2016-01 to 2016-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2017.nc` | era5_land_total_precipitation_2017 | ERA5-Land | coverage: 2017-01 to 2017-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2018.nc` | era5_land_total_precipitation_2018 | ERA5-Land | coverage: 2018-01 to 2018-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2019.nc` | era5_land_total_precipitation_2019 | ERA5-Land | coverage: 2019-01 to 2019-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2020.nc` | era5_land_total_precipitation_2020 | ERA5-Land | coverage: 2020-01 to 2020-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2021.nc` | era5_land_total_precipitation_2021 | ERA5-Land | coverage: 2021-01 to 2021-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2022.nc` | era5_land_total_precipitation_2022 | ERA5-Land | coverage: 2022-01 to 2022-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2023.nc` | era5_land_total_precipitation_2023 | ERA5-Land | coverage: 2023-01 to 2023-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2024.nc` | era5_land_total_precipitation_2024 | ERA5-Land | coverage: 2024-01 to 2024-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\era5_land\total_precipitation_2025.nc` | era5_land_total_precipitation_2025 | ERA5-Land | coverage: 2025-01 to 2025-12, monthly | resolution: 0.1 deg (~9 km)
+- `data\raw\ndgain\ndgain_buyer_countries.csv` | ndgain_buyer_countries | ND-GAIN | coverage: 2015 to 2024 (annual) | resolution: country-level
+- `data\raw\trade\exports_id_to_buyers_monthly.csv` | indonesia_automotive_exports_monthly | UN Comtrade | coverage: 2015-01 to 2025-12 (subject to data availability) | resolution: country-level
+- `data\raw\emdat\emdat_aoi_events.csv` | emdat_indonesia_2015_2025_aoi_filtered | EM-DAT (CRED/UCLouvain) | coverage: 2015-01 to 2025-12, annual coverage | resolution: country-level with province-level Admin Units where reported
+- `data\raw\emdat\emdat_aoi_events.csv` | emdat_indonesia_2015_2025_aoi_filtered | EM-DAT (CRED/UCLouvain) | coverage: 2015-01 to 2025-12, annual coverage | resolution: country-level with province-level Admin Units where reported
+- `data\raw\emdat\emdat_aoi_events.csv` | emdat_indonesia_2015_2025_aoi_filtered | EM-DAT (CRED/UCLouvain) | coverage: 2015-01 to 2025-12, annual coverage | resolution: country-level with province-level Admin Units where reported
+- `data\raw\cmip6\TXx_annual_historical.tif` | cmip6_TXx_annual_historical_1995 | NEX-GDDP-CMIP6 historical | coverage: CMIP6 historical experiment, 1995-2014 reference period | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_historical.tif` | cmip6_R95p_annual_historical_1995 | NEX-GDDP-CMIP6 historical | coverage: CMIP6 historical experiment, 1995-2014 reference period | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2030.tif` | cmip6_R95p_annual_rcp45_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2040.tif` | cmip6_R95p_annual_rcp45_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp45_2050.tif` | cmip6_R95p_annual_rcp45_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp45 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2030.tif` | cmip6_R95p_annual_rcp85_2030 | NEX-GDDP-CMIP6 | coverage: year=2030, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2040.tif` | cmip6_R95p_annual_rcp85_2040 | NEX-GDDP-CMIP6 | coverage: year=2040, scenario=rcp85 | resolution: 0.25 deg (~25 km)
+- `data\raw\cmip6\R95p_annual_rcp85_2050.tif` | cmip6_R95p_annual_rcp85_2050 | NEX-GDDP-CMIP6 | coverage: year=2050, scenario=rcp85 | resolution: 0.25 deg (~25 km)

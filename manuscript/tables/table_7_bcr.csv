@@ -1,0 +1,7 @@
+Node,Adaptation measure,BCR median,BCR P5,BCR P95,P(BCR>1),P(BCR>1.5)
+Tanjung Priok port,elevation and surge protection,3.668,1.514,9.22,0.995,0.952
+Patimban port,elevation and surge protection,0.432,0.17,1.302,0.106,0.03
+KIIC plant,drainage and floodgate upgrade,2.597,0.985,10.007,0.946,0.803
+MM2100 plant,drainage and floodgate upgrade,2.57,0.965,9.912,0.942,0.802
+Priok corridor,alternative route capacity,3.138,1.151,9.699,0.971,0.882
+Patimban corridor,alternative route capacity,0.624,0.218,1.884,0.238,0.099

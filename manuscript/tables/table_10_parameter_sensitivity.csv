@@ -1,0 +1,7 @@
+Node,BCR (central),Annual avoided loss (USD M),"BCR spread, capex","BCR spread, risk reduction","BCR spread, opex","BCR spread, return period","BCR spread, cascading multiplier",Dominant parameter
+Tanjung Priok port,4.21,113.3,5.18,2.8,1.22,5.61,3.36,return period
+Patimban port,0.64,7.9,1.28,0.38,0.18,0.67,0.51,capex
+KIIC plant,2.6,20.4,9.24,2.17,0.76,2.34,1.88,capex
+MM2100 plant,2.59,11.8,9.21,2.16,0.76,2.33,1.87,capex
+Corridor Priok,3.36,9.2,5.37,4.2,1.06,3.02,2.1,capex
+Corridor Patimban,0.75,1.8,0.99,0.93,0.25,0.67,0.47,capex
