@@ -1,5 +1,7 @@
 # Climate stress test of the Indonesian automotive export corridor
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22094932.svg)](https://doi.org/10.5281/zenodo.22094932)
+
 Reproducible pipeline for a multi-hazard climate risk assessment of the
 automotive export corridor in northwest Java: two industrial estates in Karawang
 and Bekasi, two road corridors, the ports of Tanjung Priok and Patimban, and the
@@ -111,7 +113,14 @@ alongside it.
 
 ## Citation
 
-See `CITATION.cff`.
+Archived at [10.5281/zenodo.22094932](https://doi.org/10.5281/zenodo.22094932),
+a concept DOI that always resolves to the latest version.
+
+> Simangunsong, D.H., Azis, A.M., 2026. Climate stress test of the Indonesian
+> automotive export corridor: data, code and audit trail. Zenodo.
+> https://doi.org/10.5281/zenodo.22094932
+
+Machine-readable metadata is in `CITATION.cff`.
 
 ## Licence
 

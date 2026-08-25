@@ -44,7 +44,11 @@ log = get_logger("manuscript")
 # The deposit identifier appears in Data availability and in the reference
 # list entry for the dataset. Defined once, so minting the DOI is a one-line
 # change rather than a search through the prose.
-DEPOSIT = "[DOI TO BE INSERTED]"
+# Concept DOI, which resolves to the latest version of the deposit for as
+# long as it exists. The version DOI for v1.0.0 is 10.5281/zenodo.22094933;
+# citing that one would pin the reader to a snapshot that a later revision
+# would leave behind.
+DEPOSIT = "https://doi.org/10.5281/zenodo.22094932"
 
 # Section 2 is authored prose carried across from the original draft; every
 # other section is generated from the processed data. The build writes

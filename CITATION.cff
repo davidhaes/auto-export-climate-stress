@@ -1,22 +1,39 @@
 cff-version: 1.2.0
-message: "If you use this software or its outputs, please cite as below."
-title: "Climate Stress Test of the Indonesian Automotive Export Supply Chain"
+message: "If you use this software or its outputs, please cite the archived deposit below."
+title: "Climate stress test of the Indonesian automotive export corridor: data, code and audit trail"
 abstract: >
-  Multi-node, multi-hazard, multi-scenario climate stress test of the Indonesian
-  automotive export supply chain from plant clusters in Karawang and Bekasi,
-  through Tanjung Priok and Patimban ports, to top buyer countries, under
-  IPCC RCP 4.5 and 8.5 to 2050.
+  Reproducible pipeline for a multi-hazard climate risk assessment of the
+  automotive export corridor in northwest Java: two industrial estates in
+  Karawang and Bekasi, two road corridors, the ports of Tanjung Priok and
+  Patimban, and the six largest buyer countries. Scores riverine flood, coastal
+  flood, heat extremes and extreme precipitation at each node, aggregates them
+  into a corridor risk index, stress tests the corridor as a capacitated
+  network, and appraises adaptation options under parameter uncertainty. The
+  deposit carries the input data, because the WRI Aqueduct Floods v2 public
+  archive from which the flood layers were obtained has since been retired.
 authors:
   - family-names: "Simangunsong"
-    given-names: "David"
-type: software
+    given-names: "David Hasudungan"
+    affiliation: "Telkom University, Bandung, West Java, Indonesia"
+  - family-names: "Azis"
+    given-names: "Anton Mulyono"
+    affiliation: "Telkom University, Bandung, West Java, Indonesia"
+type: dataset
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.22094932
+    description: "Concept DOI, resolves to the latest version"
+  - type: doi
+    value: 10.5281/zenodo.22094933
+    description: "Version DOI for v1.0.0"
+repository-code: "https://github.com/davidhaes/auto-export-climate-stress"
 keywords:
   - climate risk
-  - supply chain
+  - supply chain resilience
   - automotive
   - Indonesia
-  - IPCC scenarios
-  - stress test
-version: "0.1.0"
-date-released: 2026-06-21
+  - climate stress testing
+  - adaptation cost-benefit analysis
+version: "1.0.0"
+date-released: 2026-08-25
