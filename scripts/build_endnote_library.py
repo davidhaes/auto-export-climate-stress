@@ -62,6 +62,7 @@ ALIAS = {
     ("un comtrade", "2025"): "uncomtrade",
     ("cred", "2025"): "cred2025emdat",
     ("openstreetmap contributors", "2025"): "osm2025",
+    ("adb", "2021"): "adb2021indonesia",
 }
 
 

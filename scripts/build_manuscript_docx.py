@@ -52,8 +52,9 @@ DEPOSIT = "https://doi.org/10.5281/zenodo.22094932"
 
 # Shown on the title page only, which is the separate file the journal
 # asks for; the manuscript itself stays blinded for single anonymized
-# review.
-CORRESPONDING_EMAIL = "davidhsmg@gmail.com"
+# review. An institutional address lets the editor verify the affiliation
+# claimed on the title page, which a personal one cannot.
+CORRESPONDING_EMAIL = "antonmulyono@telkomuniversity.ac.id"
 
 # Section 2 is authored prose carried across from the original draft; every
 # other section is generated from the processed data. The build writes
@@ -279,6 +280,24 @@ def carry_over_section2(src: Path) -> list[str]:
     # Sections 2.1 to 2.4, which is a bounded set the reader can check against
     # the reference list, and the hedge is dropped in favour of what the review
     # can support.
+    # The ADB citation resolved to the joint World Bank and ADB Climate Risk
+    # Country Profile for Indonesia (2021). That report covers coastal
+    # infrastructure and adaptation priorities at national scale; it does not
+    # single out Tanjung Priok, so the sentence is narrowed to what the source
+    # supports.
+    SOURCE_REBASE = [
+        ('Ng et al. (2013) and Yang et al. (2026) examined climate adaptation for Australian and Asian ports, recommending integrated coastal protection combined with operational resilience measures.',
+         'Ng et al. (2013) examined climate adaptation for Australian ports, recommending integrated coastal protection combined with operational resilience measures.'),
+        (' Tsuchiya et al. (2024) further argued that Monte Carlo simulation across parameter ranges is essential for robust adaptation decision making under deep uncertainty.',
+         ''),
+
+        ("though Asian Development Bank reports (ADB, 2021) acknowledge climate "
+         "risk to Tanjung Priok and recommend adaptation investment",
+         "though the joint World Bank and Asian Development Bank climate risk "
+         "profile for Indonesia (ADB, 2021) identifies coastal infrastructure "
+         "among the country's adaptation priorities"),
+    ]
+
     GAP_REBASE = [
         ("integrated multi node assessment combining plant, corridor, port, "
          "and buyer level risk under multiple hazards is rare in the existing "
@@ -319,7 +338,7 @@ def carry_over_section2(src: Path) -> list[str]:
             "the earlier studies did not perform",
             "and our framework propagates parameter uncertainty across physical, "
             "cost and effectiveness dimensions simultaneously")
-        for old, new in GAP_REBASE:
+        for old, new in GAP_REBASE + SOURCE_REBASE:
             l = l.replace(old, new)
         fixed.append(l)
     log.info(f"carried over {len(fixed)} paragraphs from section 2")
@@ -489,7 +508,7 @@ def build(d: Data, lit: list[str]) -> Builder:
         "affect between 4 and 7% of global maritime trade annually by "
         "2050 under high-emission scenarios (Verschuur et al., 2022), with "
         "cascading effects propagating through downstream production, logistics "
-        "and trade networks (Hallegatte et al., 2020). For economies whose "
+        "and trade networks (Hallegatte et al., 2019). For economies whose "
         "export competitiveness depends on a limited number of port gateways "
         "and concentrated industrial clusters, the consequences extend beyond "
         "immediate throughput losses to production halts, premium freight "
@@ -1617,7 +1636,7 @@ def build_title_page(d: Data) -> Builder:
     b.h("Climate stress test of an Indonesian automotive export corridor "
         "under IPCC scenarios", 0)
     b.p("")
-    b.p("David Hasudungan Simangunsong a,*, Anton Mulyono Azis a")
+    b.p("David Hasudungan Simangunsong a, Anton Mulyono Azis a,*")
     b.p("")
     b.p("a Faculty of Economics and Business, Telkom University, "
         "Jl. Telekomunikasi No. 1, Sukapura, Dayeuhkolot, Bandung Regency, "
