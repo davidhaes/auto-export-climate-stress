@@ -50,6 +50,11 @@ log = get_logger("manuscript")
 # would leave behind.
 DEPOSIT = "https://doi.org/10.5281/zenodo.22094932"
 
+# Shown on the title page only, which is the separate file the journal
+# asks for; the manuscript itself stays blinded for single anonymized
+# review.
+CORRESPONDING_EMAIL = "davidhsmg@gmail.com"
+
 # Section 2 is authored prose carried across from the original draft; every
 # other section is generated from the processed data. The build writes
 # straight into submission/, which is the folder uploaded to the journal.
@@ -1614,16 +1619,12 @@ def build_title_page(d: Data) -> Builder:
     b.p("")
     b.p("David Hasudungan Simangunsong a,*, Anton Mulyono Azis a")
     b.p("")
-    b.p("a [FACULTY / SCHOOL], Telkom University, [FULL STREET ADDRESS], "
-        "Bandung [POSTCODE], West Java, Indonesia")
+    b.p("a Faculty of Economics and Business, Telkom University, "
+        "Jl. Telekomunikasi No. 1, Sukapura, Dayeuhkolot, Bandung Regency, "
+        "West Java 40257, Indonesia")
     b.p("")
     b.p("* Corresponding author.")
-    b.p("E-mail address: [CORRESPONDING AUTHOR EMAIL]")
-    b.p("")
-    b.p("Complete the bracketed fields before submission. The journal requires "
-        "the full postal address of each affiliation including the country "
-        "name, and the corresponding author's email address on the title page.",
-        italic=True)
+    b.p(f"E-mail address: {CORRESPONDING_EMAIL}")
     return b
 
 
