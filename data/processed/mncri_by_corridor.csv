@@ -1,0 +1,15 @@
+corridor,scenario,scenario_label,horizon,mn_cri,comparable_to_future
+Karawang_to_Patimban,baseline,baseline (historical),0,0.2505976643214146,False
+Karawang_to_Patimban,rcp45,RCP 4.5 / SSP2-4.5,2030,0.19979993872740107,True
+Karawang_to_Patimban,rcp45,RCP 4.5 / SSP2-4.5,2040,0.2839037483308146,True
+Karawang_to_Patimban,rcp45,RCP 4.5 / SSP2-4.5,2050,0.32574571282801,True
+Karawang_to_Patimban,rcp85,RCP 8.5 / SSP5-8.5,2030,0.2715657531117118,True
+Karawang_to_Patimban,rcp85,RCP 8.5 / SSP5-8.5,2040,0.3731596018266919,True
+Karawang_to_Patimban,rcp85,RCP 8.5 / SSP5-8.5,2050,0.4091541180354964,True
+Karawang_to_Priok,baseline,baseline (historical),0,0.38892436222195276,False
+Karawang_to_Priok,rcp45,RCP 4.5 / SSP2-4.5,2030,0.29031070553918725,True
+Karawang_to_Priok,rcp45,RCP 4.5 / SSP2-4.5,2040,0.3784011902628339,True
+Karawang_to_Priok,rcp45,RCP 4.5 / SSP2-4.5,2050,0.42456122356606074,True
+Karawang_to_Priok,rcp85,RCP 8.5 / SSP5-8.5,2030,0.3621705708663788,True
+Karawang_to_Priok,rcp85,RCP 8.5 / SSP5-8.5,2040,0.5064426466166692,True
+Karawang_to_Priok,rcp85,RCP 8.5 / SSP5-8.5,2050,0.5575612745135365,True

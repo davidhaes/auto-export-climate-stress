@@ -1,0 +1,7 @@
+node,modeled_hazard_score,region,event_count,total_displaced,total_fatalities,years_covered,mean_annual_displaced,empirical_return_period_years
+corridor_patimban,0.1044381658236185,Subang,2,23000,0,2,11500.0,5.5
+corridor_priok,0.2756871382395426,Bekasi,6,72500,3,6,12083.333333333334,1.8333333333333333
+plant_kiic,0.8895822143554681,Karawang,5,116500,2,5,23300.0,2.2
+plant_mm2100,0.8895822143554681,Bekasi,6,72500,3,6,12083.333333333334,1.8333333333333333
+port_patimban,0.1708407600720723,Subang,2,23000,0,2,11500.0,5.5
+port_tanjung_priok,0.5273947318394979,Jakarta Utara,2,40000,69,2,20000.0,5.5

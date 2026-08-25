@@ -1,0 +1,15 @@
+{
+  "dataset_name": "cmip6_R95p_annual_rcp45_2050",
+  "source": "NASA NEX-GDDP-CMIP6 via GEE",
+  "source_url": "https://developers.google.com/earth-engine/datasets/catalog/NASA_GDDP-CMIP6",
+  "license": "Public domain (NASA), see dataset terms",
+  "access_date": "2026-08-25",
+  "spatial_resolution": "0.25 deg (~25 km)",
+  "temporal_coverage": "year=2050, scenario=rcp45",
+  "preprocessing_steps": "Memory-optimized: per-GCM annual stats then ensemble mean over GCMs=['ACCESS-CM2', 'MPI-ESM1-2-HR', 'MRI-ESM2-0', 'EC-Earth3', 'GFDL-ESM4']; TXx = annual max of daily tasmax (C); R95p = annual sum of precip exceeding 1995-2014 historical 95th pct",
+  "unit": "deg C (TXx), mm (R95p)",
+  "citation_apa": "Thrasher, B., Wang, W., Michaelis, A., Melton, F., Lee, T., & Nemani, R. (2022). NASA Global Daily Downscaled Projections, CMIP6. Scientific Data, 9, 262. https://doi.org/10.1038/s41597-022-01393-4",
+  "citation_bibtex": "@article{thrasher2022nexgddp,\n  author = {Thrasher, Bridget and Wang, Weile and Michaelis, Andrew and Melton, Forrest and Lee, Tsengdar and Nemani, Ramakrishna},\n  title = {NASA Global Daily Downscaled Projections, CMIP6},\n  journal = {Scientific Data},\n  volume = {9},\n  pages = {262},\n  year = {2022},\n  doi = {10.1038/s41597-022-01393-4}\n}",
+  "file_size_mb": 0.001,
+  "crs": "EPSG:4326"
+}

@@ -1,0 +1,15 @@
+{
+  "dataset_name": "indonesia_automotive_exports_monthly",
+  "source": "UN Comtrade public preview API",
+  "source_url": "https://comtradeplus.un.org",
+  "license": "UN Comtrade terms of use",
+  "access_date": "2026-07-11",
+  "spatial_resolution": "country-level",
+  "temporal_coverage": "2015-01 to 2025-12 (subject to data availability)",
+  "preprocessing_steps": "Reporter=Indonesia (360), partners=['PHL', 'VNM', 'SAU', 'MEX', 'THA', 'AUS'], HS in ['8703', '8704', '8708'], flow=X (export), monthly frequency",
+  "unit": "USD (value_usd), kg (net_weight_kg), units (quantity where reported)",
+  "citation_apa": "United Nations Statistics Division. (2025). UN Comtrade Database. https://comtradeplus.un.org",
+  "citation_bibtex": "@misc{uncomtrade,\n  author = {{United Nations Statistics Division}},\n  title = {UN Comtrade Database},\n  year = {2025},\n  url = {https://comtradeplus.un.org}\n}",
+  "file_size_mb": 0.166,
+  "crs": "n/a"
+}

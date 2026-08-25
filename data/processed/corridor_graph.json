@@ -1,0 +1,158 @@
+{
+  "nodes": [
+    {
+      "id": "plant_kiic",
+      "type": "plant",
+      "geom_path": "data/aoi/plant_kiic.geojson",
+      "capacity_usd_month": 608238892.2290791
+    },
+    {
+      "id": "plant_mm2100",
+      "type": "plant",
+      "geom_path": "data/aoi/plant_mm2100.geojson",
+      "capacity_usd_month": 349737363.0317205
+    },
+    {
+      "id": "corridor_priok",
+      "type": "corridor",
+      "geom_path": "data/aoi/corridor_priok.geojson"
+    },
+    {
+      "id": "corridor_patimban",
+      "type": "corridor",
+      "geom_path": "data/aoi/corridor_patimban.geojson"
+    },
+    {
+      "id": "port_tanjung_priok",
+      "type": "port",
+      "geom_path": "data/aoi/port_tanjung_priok.geojson"
+    },
+    {
+      "id": "port_patimban",
+      "type": "port",
+      "geom_path": "data/aoi/port_patimban.geojson"
+    },
+    {
+      "id": "buyer_PHL",
+      "type": "buyer",
+      "iso3": "PHL"
+    },
+    {
+      "id": "buyer_VNM",
+      "type": "buyer",
+      "iso3": "VNM"
+    },
+    {
+      "id": "buyer_SAU",
+      "type": "buyer",
+      "iso3": "SAU"
+    },
+    {
+      "id": "buyer_MEX",
+      "type": "buyer",
+      "iso3": "MEX"
+    },
+    {
+      "id": "buyer_THA",
+      "type": "buyer",
+      "iso3": "THA"
+    },
+    {
+      "id": "buyer_AUS",
+      "type": "buyer",
+      "iso3": "AUS"
+    }
+  ],
+  "edges": [
+    {
+      "src": "plant_kiic",
+      "dst": "corridor_priok",
+      "volume_share": 0.5,
+      "capacity_usd_month": 608238892.2290791
+    },
+    {
+      "src": "plant_kiic",
+      "dst": "corridor_patimban",
+      "volume_share": 0.5,
+      "capacity_usd_month": 608238892.2290791
+    },
+    {
+      "src": "plant_mm2100",
+      "dst": "corridor_priok",
+      "volume_share": 0.5,
+      "capacity_usd_month": 349737363.0317205
+    },
+    {
+      "src": "plant_mm2100",
+      "dst": "corridor_patimban",
+      "volume_share": 0.5,
+      "capacity_usd_month": 349737363.0317205
+    },
+    {
+      "src": "corridor_priok",
+      "dst": "port_tanjung_priok",
+      "volume_share": 1.0,
+      "capacity_usd_month": 788388831.8160049
+    },
+    {
+      "src": "corridor_patimban",
+      "dst": "port_patimban",
+      "volume_share": 1.0,
+      "capacity_usd_month": 196013959.92889497
+    },
+    {
+      "src": "port_tanjung_priok",
+      "dst": "buyer_PHL",
+      "volume_share": 0.272564585532528,
+      "capacity_usd_month": 274096861.831835
+    },
+    {
+      "src": "port_tanjung_priok",
+      "dst": "buyer_VNM",
+      "volume_share": 0.12157233681540675,
+      "capacity_usd_month": 169759688.94324994
+    },
+    {
+      "src": "port_tanjung_priok",
+      "dst": "buyer_SAU",
+      "volume_share": 0.11873605544258792,
+      "capacity_usd_month": 117821706.81588998
+    },
+    {
+      "src": "port_tanjung_priok",
+      "dst": "buyer_MEX",
+      "volume_share": 0.07125967068024007,
+      "capacity_usd_month": 104823183.43727995
+    },
+    {
+      "src": "port_tanjung_priok",
+      "dst": "buyer_THA",
+      "volume_share": 0.10979356096213955,
+      "capacity_usd_month": 108378035.06207997
+    },
+    {
+      "src": "port_tanjung_priok",
+      "dst": "buyer_AUS",
+      "volume_share": 0.00607379056709768,
+      "capacity_usd_month": 13509355.725669958
+    },
+    {
+      "src": "port_patimban",
+      "dst": "buyer_PHL",
+      "volume_share": 0.11681339379965486,
+      "capacity_usd_month": 117470083.642215
+    },
+    {
+      "src": "port_patimban",
+      "dst": "buyer_VNM",
+      "volume_share": 0.05210243006374575,
+      "capacity_usd_month": 72754152.40424998
+    },
+    {
+      "src": "port_patimban",
+      "dst": "buyer_AUS",
+      "volume_share": 0.0026030531001847205,
+      "capacity_usd_month": 5789723.882429983
+    }
+  ]
+}

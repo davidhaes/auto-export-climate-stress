@@ -1,0 +1,7 @@
+tier,empirical_rp_yr,n_events,year_span,source
+any_disaster_aoi,0.23404255319148937,47,11,"EM-DAT (CRED/UCLouvain), AOI region 2015-2025"
+flood_only_aoi,0.2558139534883721,43,11,"EM-DAT (CRED/UCLouvain), AOI region 2015-2025"
+minor_severity,1.0,11,11,"EM-DAT severity-stratified, AOI 2015-2025"
+moderate_severity,0.4230769230769231,26,11,"EM-DAT severity-stratified, AOI 2015-2025"
+major_severity,1.2222222222222223,9,11,"EM-DAT severity-stratified, AOI 2015-2025"
+catastrophic_severity,11.0,1,11,"EM-DAT severity-stratified, AOI 2015-2025"

@@ -1,0 +1,15 @@
+{
+  "dataset_name": "port_patimban",
+  "source": "OpenStreetMap via Nominatim API",
+  "source_url": "https://nominatim.openstreetmap.org",
+  "license": "CC BY 4.0",
+  "access_date": "2026-06-21",
+  "spatial_resolution": "vector polygon",
+  "temporal_coverage": "static, geoBoundaries v6",
+  "preprocessing_steps": "2.2 km square envelope around official port centroid, used as exposure footprint",
+  "unit": "n/a",
+  "citation_apa": "OpenStreetMap contributors. (2025). Planet dump retrieved from https://planet.openstreetmap.org. https://www.openstreetmap.org",
+  "citation_bibtex": "@misc{osm2025,\n  author = {{OpenStreetMap contributors}},\n  title = {{Planet dump retrieved from https://planet.openstreetmap.org}},\n  year = {2025},\n  url = {https://www.openstreetmap.org}\n}",
+  "file_size_mb": 0.0,
+  "crs": "EPSG:4326"
+}

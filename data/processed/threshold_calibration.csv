@@ -1,0 +1,3 @@
+hazard_key,low,high,calibrated,provenance
+heat_txx_c,36.81295166015627,38.81656921386721,True,"AOI p50/p99 of the same index over the historical and projected fields (7 raster(s), n=364 cells); percentile convention after Zhang et al. (2011)"
+r95p_mm,307.8148345756531,509.89931844902037,True,"AOI p50/p99 of the same index over the historical and projected fields (7 raster(s), n=630 cells); percentile convention after Zhang et al. (2011)"

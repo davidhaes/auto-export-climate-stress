@@ -1,0 +1,19 @@
+Historical-exposure regressions: three specifications
+
+A. Aggregate monthly time series (primary for the hazard effect)
+   log(total monthly exports) on hazard exposure with year and month-of-year fixed effects; Newey-West HAC standard errors
+   n_obs=131 (months)  R2=0.9067  HAC maxlags=4
+   hazard_exposure: b=-0.0081 se=0.1112 p=0.9421
+   hazard_exposure_lag1: b=-0.0796 se=0.1110 p=0.4732
+   cumulative (0+1 month): b=-0.0877 se=0.1564 p=0.5750
+
+B. Two-way FE, exposure x buyer vulnerability (primary for the buyer claim)
+   log(value+1) on (hazard exposure x buyer vulnerability), both centred, with partner and year-month fixed effects; wild cluster bootstrap inference
+   n_obs=792  entities=6  periods=132
+   exposure_x_vuln: b=-0.2261 p_wild_bootstrap=0.7943 (G=6, 9999 reps, Webb weights)
+
+C. Published one-way FE specification, for comparison only
+   n_obs=792  entities=6  R2=0.7100
+   hazard_exposure: b=-0.2023 p_wild_bootstrap=0.0964
+   buyer_vuln: b=-71.8834 p_wild_bootstrap=0.4193
+   CAVEAT: Not causally identified. With no time effects, the hazard coefficient is confounded with COVID-19, the semiconductor shortage, the freight cycle and every other global shock over 2015-2025. The effective sample for the hazard variable is 132 months, not 792 partner-months, because treatment does not vary across entities. buyer_vuln is near-collinear with the entity effects because the ND-GAIN extract ends in 2019 and is carried forward.

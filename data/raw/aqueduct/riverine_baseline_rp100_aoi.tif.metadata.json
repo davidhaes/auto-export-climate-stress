@@ -1,0 +1,16 @@
+{
+  "dataset_name": "aqueduct_riverine_baseline_0",
+  "source": "WRI Aqueduct Floods v2",
+  "source_url": "https://www.wri.org/aqueduct/data",
+  "license": "CC BY 4.0",
+  "access_date": "2026-07-11",
+  "spatial_resolution": "30 arc-seconds (~1 km)",
+  "temporal_coverage": "scenario=baseline, year=0, RP=100yr",
+  "preprocessing_steps": "Riverine flood depth (100-year return period), historical baseline from the WATCH 1979-2010 climate forcing dataset. Aqueduct v2 provides historical riverine only via WATCH forcing in its public archive (Ward et al. 2020 Section 3.2). Clipped to AOI union with 50 km buffer.",
+  "unit": "meters (flood depth)",
+  "citation_apa": "Ward, P. J., Winsemius, H. C., Kuzma, S., Bierkens, M. F. P., Bouwman, A., de Moel, H., Diaz Loaiza, A., Eilander, D., Englhardt, J., Erkens, G., Gebremedhin, E. T., Iceland, C., Kooi, H., Ligtvoet, W., Luo, T., Perrone, D., Reimann, L., Smith, J., van Beek, L. P. H., Triana, K., and Hutton, C. W. (2020). Aqueduct Floods Methodology. World Resources Institute Technical Note.",
+  "citation_bibtex": "@techreport{ward2020aqueduct,\n  author = {Ward, Philip J. and Winsemius, Hessel C. and Kuzma, Samantha and others},\n  title  = {Aqueduct Floods Methodology},\n  institution = {World Resources Institute},\n  year   = {2020},\n  url    = {https://www.wri.org/research/aqueduct-floods-methodology}\n}",
+  "file_size_mb": 0.009,
+  "crs": "EPSG:4326",
+  "forcing": "WATCH 1979-2010"
+}

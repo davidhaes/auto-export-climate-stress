@@ -68,7 +68,7 @@ tests/                     unit tests for the scoring and inference code
 docs/                      methodology, data dictionary, references
 reports/                   generated summaries of the results
 manuscript/                generated figures and tables
-data/                      manifests only; the data itself is rebuilt from source
+data/                      raw inputs, derived geometry and processed outputs
 ```
 
 ## Data sources
@@ -84,8 +84,16 @@ data/                      manifests only; the data itself is rebuilt from sourc
 | geoBoundaries v6 | Administrative boundaries | CC BY 4.0 |
 | OpenStreetMap via Nominatim | Facility coordinates | ODbL |
 
-Raw data is not redistributed. `data/raw/MANIFEST.md` records the version,
-retrieval date and checksum of each file.
+Every input is in the repository, 3.1 MB in total, with one exception. The WRI
+Aqueduct Floods v2 public archive was retired in August 2026, so the rasters
+under `data/raw/aqueduct` are the only surviving copies the results depend on
+and they have to travel with the code.
+
+EM-DAT is the exception: CRED licenses it for use but not for redistribution.
+`data/raw/emdat/README.md` gives the query that reproduces it, and
+`data/raw/MANIFEST.md` records the version, retrieval date and SHA-256 of every
+file so a fresh download can be checked against what the published numbers were
+computed from.
 
 ## Two caveats a reader should know
 

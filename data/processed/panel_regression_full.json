@@ -1,0 +1,130 @@
+{
+  "A_aggregate_timeseries": {
+    "specification": "A_aggregate_timeseries",
+    "description": "log(total monthly exports) on hazard exposure with year and month-of-year fixed effects; Newey-West HAC standard errors",
+    "n_obs": 131,
+    "n_periods": 131,
+    "n_months_with_exposure": 19,
+    "hac_maxlags": 4,
+    "rsquared": 0.9066650118472993,
+    "rsquared_adj": 0.8866023508425132,
+    "coefficients": [
+      {
+        "variable": "hazard_exposure",
+        "estimate": -0.008074334484481582,
+        "std_error": 0.11120199904899168,
+        "t_stat": -0.07260961631565917,
+        "p_value": 0.9421167742086209,
+        "ci_lower": -0.22602624762936263,
+        "ci_upper": 0.20987757866039947
+      },
+      {
+        "variable": "hazard_exposure_lag1",
+        "estimate": -0.07959138686072853,
+        "std_error": 0.1109724885935975,
+        "t_stat": -0.7172172839360882,
+        "p_value": 0.4732400361576702,
+        "ci_lower": -0.2970934677789616,
+        "ci_upper": 0.13791069405750453
+      }
+    ],
+    "cumulative_response": {
+      "variable": "sum of hazard_exposure, hazard_exposure_lag1",
+      "estimate": -0.08766572134521011,
+      "std_error": 0.15635500025875476,
+      "p_value": 0.5750130881606399
+    },
+    "power": {
+      "mde_log_points_at_80pct_power": 0.4381067107250308,
+      "mde_percent_change": 54.977027570581896,
+      "note": "Only 19 of 131 months carry a non-zero exposure value, so the design can detect only large effects. A null result here is not evidence that the effect is zero, only that it is smaller than the stated minimum detectable effect."
+    }
+  },
+  "B_twoway_fe_interaction": {
+    "specification": "B_twoway_fe_interaction",
+    "description": "log(value+1) on (hazard exposure x buyer vulnerability), both centred, with partner and year-month fixed effects; wild cluster bootstrap inference",
+    "n_obs": 792,
+    "n_entities": 6,
+    "n_periods": 132,
+    "rsquared": 0.8967821576500608,
+    "identification_note": "The exposure main effect is absorbed by the time effects and the vulnerability level by the entity effects. Only the differential response is identified, which is what the interaction estimates.",
+    "coefficients": [
+      {
+        "variable": "exposure_x_vuln",
+        "estimate": -0.2261007720110877,
+        "std_error": 0.7022406524457099,
+        "t_stat": -0.32197049718446413,
+        "p_value": 0.7942794279427943,
+        "ci_lower": NaN,
+        "ci_upper": NaN
+      }
+    ],
+    "inference": {
+      "coefficient": -0.2261007720110877,
+      "se_cluster_cr0": 0.7022406524457099,
+      "t_observed": -0.32197049718446413,
+      "p_wild_cluster_bootstrap": 0.7942794279427943,
+      "n_clusters": 6,
+      "n_boot_effective": 9999,
+      "boot_t_q025": -3.853798194818311,
+      "boot_t_q975": 3.802049039574138,
+      "weights": "Webb (2014) six-point",
+      "null_imposed": true
+    }
+  },
+  "C_oneway_fe_legacy": {
+    "specification": "C_oneway_fe_legacy",
+    "description": "Published specification: entity fixed effects only, no time effects. Reported for comparison with the earlier version.",
+    "caveat": "Not causally identified. With no time effects, the hazard coefficient is confounded with COVID-19, the semiconductor shortage, the freight cycle and every other global shock over 2015-2025. The effective sample for the hazard variable is 132 months, not 792 partner-months, because treatment does not vary across entities. buyer_vuln is near-collinear with the entity effects because the ND-GAIN extract ends in 2019 and is carried forward.",
+    "n_obs": 792,
+    "n_entities": 6,
+    "rsquared": 0.7099577170449248,
+    "dropped_regressors": [],
+    "coefficients": [
+      {
+        "variable": "hazard_exposure",
+        "estimate": -0.20231013868092051,
+        "std_error": 0.08001937115233404,
+        "t_stat": -2.5282645410419406,
+        "p_value": 0.0964096409640964,
+        "ci_lower": NaN,
+        "ci_upper": NaN
+      },
+      {
+        "variable": "buyer_vuln",
+        "estimate": -71.88342457848428,
+        "std_error": 47.79071222628334,
+        "t_stat": -1.5041295940124269,
+        "p_value": 0.41934193419341936,
+        "ci_lower": NaN,
+        "ci_upper": NaN
+      }
+    ],
+    "inference": {
+      "hazard_exposure": {
+        "coefficient": -0.20231013868092051,
+        "se_cluster_cr0": 0.08001937115233404,
+        "t_observed": -2.5282645410419406,
+        "p_wild_cluster_bootstrap": 0.0964096409640964,
+        "n_clusters": 6,
+        "n_boot_effective": 9999,
+        "boot_t_q025": -3.040311015936377,
+        "boot_t_q975": 2.992020453951184,
+        "weights": "Webb (2014) six-point",
+        "null_imposed": true
+      },
+      "buyer_vuln": {
+        "coefficient": -71.88342457848428,
+        "se_cluster_cr0": 47.79071222628334,
+        "t_observed": -1.5041295940124269,
+        "p_wild_cluster_bootstrap": 0.41934193419341936,
+        "n_clusters": 6,
+        "n_boot_effective": 9999,
+        "boot_t_q025": -3.868038554939635,
+        "boot_t_q975": 3.850220482716483,
+        "weights": "Webb (2014) six-point",
+        "null_imposed": true
+      }
+    }
+  }
+}

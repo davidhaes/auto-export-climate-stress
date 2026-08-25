@@ -1,0 +1,16 @@
+{
+  "dataset_name": "aqueduct_riverine_rcp85_2030",
+  "source": "WRI Aqueduct Floods v2",
+  "source_url": "https://www.wri.org/aqueduct/data",
+  "license": "CC BY 4.0",
+  "access_date": "2026-07-11",
+  "spatial_resolution": "30 arc-seconds (~1 km)",
+  "temporal_coverage": "scenario=rcp85, year=2030, RP=100yr",
+  "preprocessing_steps": "Riverine flood depth (100-year return period) under rcp85 at 2030, downscaled and bias-corrected from CMIP5/ISIMIP fast-track NorESM1-M (Bjerknes Centre, Norway). Aqueduct v2 hydrodynamic processing per Ward et al. (2020). NorESM1-M was validated for the Maritime Continent in Tangang et al. (2020) and adopted in Aqueduct-based studies including Lincke and Hinkel (2021). Clipped to AOI union with 50 km buffer.",
+  "unit": "meters (flood depth)",
+  "citation_apa": "Ward, P. J., Winsemius, H. C., Kuzma, S., Bierkens, M. F. P., Bouwman, A., de Moel, H., Diaz Loaiza, A., Eilander, D., Englhardt, J., Erkens, G., Gebremedhin, E. T., Iceland, C., Kooi, H., Ligtvoet, W., Luo, T., Perrone, D., Reimann, L., Smith, J., van Beek, L. P. H., Triana, K., and Hutton, C. W. (2020). Aqueduct Floods Methodology. World Resources Institute Technical Note.",
+  "citation_bibtex": "@techreport{ward2020aqueduct,\n  author = {Ward, Philip J. and Winsemius, Hessel C. and Kuzma, Samantha and others},\n  title  = {Aqueduct Floods Methodology},\n  institution = {World Resources Institute},\n  year   = {2020},\n  url    = {https://www.wri.org/research/aqueduct-floods-methodology}\n}",
+  "file_size_mb": 0.008,
+  "crs": "EPSG:4326",
+  "forcing": "NorESM1-M rcp85 2030"
+}

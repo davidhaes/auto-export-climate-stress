@@ -1,0 +1,15 @@
+{
+  "dataset_name": "plant_cluster_kabupaten",
+  "source": "geoBoundaries v6 (William & Mary University, sourced from BPS Indonesia)",
+  "source_url": "https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/",
+  "license": "CC BY 4.0",
+  "access_date": "2026-06-21",
+  "spatial_resolution": "vector polygon",
+  "temporal_coverage": "static, geoBoundaries v6",
+  "preprocessing_steps": "Fetched ADM2 boundaries via geoBoundaries API, filtered NAME in {Karawang, Bekasi, Purwakarta, Subang}, normalized name prefix, reprojected to EPSG:4326",
+  "unit": "n/a",
+  "citation_apa": "Runfola, D., Anderson, A., Baier, H., Crittenden, M., Dowker, E., Fuhrig, S., Goodman, S., Grimsley, G., Layko, R., Melville, G., Mulder, M., Oberman, R., Panganiban, J., Peck, A., Seitz, L., Shea, S., Slevin, H., Youngerman, R., & Hobbs, L. (2020). geoBoundaries: A global database of political administrative boundaries. PLOS ONE, 15(4), e0231866. https://doi.org/10.1371/journal.pone.0231866",
+  "citation_bibtex": "@article{runfola2020geoboundaries,\n  author = {Runfola, Daniel and Anderson, Austin and Baier, Heather and others},\n  title = {geoBoundaries: A global database of political administrative boundaries},\n  journal = {PLOS ONE},\n  volume = {15},\n  number = {4},\n  pages = {e0231866},\n  year = {2020},\n  doi = {10.1371/journal.pone.0231866}\n}",
+  "file_size_mb": 1.302,
+  "crs": "EPSG:4326"
+}

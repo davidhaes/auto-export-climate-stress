@@ -1,0 +1,15 @@
+{
+  "dataset_name": "coastal_risk_indicators",
+  "source": "Kulp & Strauss (2019), Nature Communications; Climate Central CoastalDEM",
+  "source_url": "https://coastal.climatecentral.org",
+  "license": "CC BY-NC 4.0 (Climate Central data), peer-reviewed values from Nature Communications",
+  "access_date": "2026-07-11",
+  "spatial_resolution": "30m (CoastalDEM) for port elevations; national-level for population metrics",
+  "temporal_coverage": "by 2050 under RCP 4.5 and 8.5",
+  "preprocessing_steps": "Hand-curated indicators from peer-reviewed publication. Port elevations are approximate centroid values from CoastalDEM. Use Aqueduct coastal raster for raster-level exposure.",
+  "unit": "see column",
+  "citation_apa": "Kulp, S. A., & Strauss, B. H. (2019). New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding. Nature Communications, 10, 4844. https://doi.org/10.1038/s41467-019-12808-z",
+  "citation_bibtex": "@article{kulp2019newelevation,\n  author = {Kulp, Scott A. and Strauss, Benjamin H.},\n  title = {New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding},\n  journal = {Nature Communications},\n  volume = {10},\n  pages = {4844},\n  year = {2019},\n  doi = {10.1038/s41467-019-12808-z}\n}",
+  "file_size_mb": 0.0,
+  "crs": "EPSG:4326"
+}

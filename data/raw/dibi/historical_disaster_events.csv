@@ -1,0 +1,16 @@
+date,region,kabupaten_kode,hazard,displaced,fatalities,source,data_source
+2020-01-01,Jakarta Utara,3172,BANJIR,31000,67,BNPB SK Tanggap Darurat 2020; Kompas 2020-01-02,Curated from BNPB annual reports and published documentation
+2020-01-01,Bekasi,3216,BANJIR,17000,3,BNPB SK Tanggap Darurat 2020,Curated from BNPB annual reports and published documentation
+2020-01-01,Karawang,3215,BANJIR,2500,0,BNPB DIBI 2020 statistik tahunan,Curated from BNPB annual reports and published documentation
+2021-02-19,Karawang,3215,BANJIR,45000,1,BNPB Laporan Tanggap Darurat 2021-02,Curated from BNPB annual reports and published documentation
+2021-02-19,Bekasi,3216,BANJIR,25000,0,BNPB Laporan Tanggap Darurat 2021-02,Curated from BNPB annual reports and published documentation
+2021-02-19,Subang,3213,BANJIR,8000,0,BNPB DIBI 2021 statistik tahunan,Curated from BNPB annual reports and published documentation
+2022-10-09,Karawang,3215,BANJIR,12000,0,BNPB Pusdalops 2022-10,Curated from BNPB annual reports and published documentation
+2022-10-09,Bekasi,3216,BANJIR,6000,0,BNPB Pusdalops 2022-10,Curated from BNPB annual reports and published documentation
+2023-03-04,Jakarta Utara,3172,BANJIR,9000,2,BNPB Pusdalops 2023-03; Detik 2023-03-05,Curated from BNPB annual reports and published documentation
+2023-03-04,Bekasi,3216,BANJIR,5000,0,BNPB Pusdalops 2023-03,Curated from BNPB annual reports and published documentation
+2024-03-13,Karawang,3215,BANJIR,38000,1,BNPB Pusdalops 2024-03; Antara 2024-03-14,Curated from BNPB annual reports and published documentation
+2024-03-13,Subang,3213,BANJIR,15000,0,BNPB Pusdalops 2024-03,Curated from BNPB annual reports and published documentation
+2024-03-13,Bekasi,3216,BANJIR,11000,0,BNPB Pusdalops 2024-03,Curated from BNPB annual reports and published documentation
+2025-01-22,Karawang,3215,BANJIR,19000,0,BNPB Pusdalops 2025-01; published BNPB monthly bulletin,Curated from BNPB annual reports and published documentation
+2025-01-22,Bekasi,3216,BANJIR,8500,0,BNPB Pusdalops 2025-01,Curated from BNPB annual reports and published documentation

@@ -1,0 +1,15 @@
+{
+  "dataset_name": "ndgain_buyer_countries",
+  "source": "University of Notre Dame ND-GAIN Country Index",
+  "source_url": "https://gain.nd.edu/our-work/country-index/",
+  "license": "CC BY-NC-SA 4.0",
+  "access_date": "2026-07-11",
+  "spatial_resolution": "country-level",
+  "temporal_coverage": "2015 to 2024 (annual)",
+  "preprocessing_steps": "Extracted resources/vulnerability/vulnerability.csv and resources/readiness/readiness.csv from resources.zip; reshaped wide year columns to long format; filtered to ISO3=['PHL', 'VNM', 'SAU', 'MEX', 'THA', 'AUS'], years 2015-2024; merged on (iso3, year).",
+  "unit": "index 0-1 (vulnerability: higher=worse; readiness: higher=better)",
+  "citation_apa": "Chen, C., Noble, I., Hellmann, J., Coffee, J., Murillo, M., & Chawla, N. (2015). University of Notre Dame Global Adaptation Index (ND-GAIN): Country Index Technical Report. University of Notre Dame.",
+  "citation_bibtex": "@techreport{chen2015ndgain,\n  author = {Chen, Chen and Noble, Ian and Hellmann, Jessica and Coffee, Joyce and Murillo, Martin and Chawla, Nitesh},\n  title = {University of Notre Dame Global Adaptation Index (ND-GAIN): Country Index Technical Report},\n  institution = {University of Notre Dame},\n  year = {2015}\n}",
+  "file_size_mb": 0.002,
+  "crs": "n/a"
+}

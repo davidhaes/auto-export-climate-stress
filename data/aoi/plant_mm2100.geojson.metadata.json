@@ -1,0 +1,15 @@
+{
+  "dataset_name": "plant_mm2100",
+  "source": "Derived: OpenStreetMap centroid + published gross estate area",
+  "source_url": "https://nominatim.openstreetmap.org",
+  "license": "ODbL 1.0 (OpenStreetMap)",
+  "access_date": "2026-08-24",
+  "spatial_resolution": "vector polygon",
+  "temporal_coverage": "static",
+  "preprocessing_steps": "MM2100 Industrial Town. Centroid (107.100354, -6.319311) via OpenStreetMap Nominatim, queried at runtime. Area-equivalent disc of 805 ha (r = sqrt(A/pi)) buffered in EPSG:32748, reprojected to EPSG:4326. Approximates estate area exactly and estate outline only approximately; no public estate boundary shapefile is distributed. Tenants: Suzuki, Isuzu, Hino, Mitsubishi Fuso.",
+  "unit": "n/a",
+  "citation_apa": "OpenStreetMap contributors. (2025). Planet dump retrieved from https://planet.openstreetmap.org. https://www.openstreetmap.org",
+  "citation_bibtex": "@misc{osm2025,\n  author = {{OpenStreetMap contributors}},\n  title = {{Planet dump retrieved from https://planet.openstreetmap.org}},\n  year = {2025},\n  url = {https://www.openstreetmap.org}\n}",
+  "file_size_mb": 0.003,
+  "crs": "EPSG:4326"
+}

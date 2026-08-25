@@ -1,0 +1,15 @@
+{
+  "dataset_name": "historical_disaster_events_aoi",
+  "source": "Curated from BNPB annual reports and published documentation",
+  "source_url": "https://dibi.bnpb.go.id",
+  "license": "Indonesian government data, public domain (with attribution to BNPB)",
+  "access_date": "2026-06-26",
+  "spatial_resolution": "kabupaten-level point events",
+  "temporal_coverage": "2015-01 to 2025-01 (annual coverage may vary)",
+  "preprocessing_steps": "Attempted direct scrape of DIBI AJAX endpoint for ['Karawang', 'Bekasi', 'Subang', 'Purwakarta', 'Jakarta Utara']. When scrape unavailable, curated event list was used, compiled from BNPB annual statistical books (Buku Statistik Bencana), BNPB Pusdalops emergency response reports, and verified Indonesian media coverage. Each event entry includes its citable source.",
+  "unit": "event count; displaced persons; fatalities",
+  "citation_apa": "Badan Nasional Penanggulangan Bencana (BNPB). (2024). Data dan Informasi Bencana Indonesia (DIBI). Retrieved from https://dibi.bnpb.go.id",
+  "citation_bibtex": "@misc{bnpb2024dibi,\n  author = {{Badan Nasional Penanggulangan Bencana}},\n  title  = {{Data dan Informasi Bencana Indonesia (DIBI)}},\n  year   = {2024},\n  url    = {https://dibi.bnpb.go.id}\n}",
+  "file_size_mb": 0.002,
+  "crs": "n/a"
+}

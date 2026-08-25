@@ -132,9 +132,19 @@ def main() -> int:
 
     dest = p.root / "check" / "DATA_DEPOSIT_MANIFEST.md"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text("\n".join(lines), encoding="utf-8")
+    dest.write_text(chr(10).join(lines), encoding="utf-8")
+
+    # check/ is not tracked, so the same content is written into
+    # data/raw/MANIFEST.md, which is. Anyone who clones the repository or
+    # downloads the archive needs the checksums to verify what they got.
+    # The hand-maintained file that lived there carried no checksums at
+    # all, despite the README promising them, plus duplicate rows and a
+    # leftover "Filled progressively in GRUP 3" heading.
+    tracked = p.root / "data" / "raw" / "MANIFEST.md"
+    tracked.write_text(chr(10).join(lines), encoding="utf-8")
+
     log.info(f"{grand_files} files, {grand_bytes/1e6:.1f} MB -> "
-             f"{dest.relative_to(p.root)}")
+             f"{dest.relative_to(p.root)} and {tracked.relative_to(p.root)}")
     return 0
 
 

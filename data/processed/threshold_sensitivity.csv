@@ -1,0 +1,31 @@
+txx_variant,txx_low,txx_high,corridor,scenario,horizon,mn_cri,largest_node,largest_node_share
+calibrated p50-p99,36.81295166015627,38.81656921386721,Karawang_to_Priok,rcp45,2050,0.4246,port_tanjung_priok,0.417
+calibrated p50-p99,36.81295166015627,38.81656921386721,Karawang_to_Priok,rcp85,2050,0.5576,port_tanjung_priok,0.411
+calibrated p50-p99,36.81295166015627,38.81656921386721,Karawang_to_Priok,rcp85,2030,0.3622,port_tanjung_priok,0.443
+calibrated p50-p99,36.81295166015627,38.81656921386721,Karawang_to_Patimban,rcp45,2050,0.3257,plant_kiic,0.401
+calibrated p50-p99,36.81295166015627,38.81656921386721,Karawang_to_Patimban,rcp85,2050,0.4092,plant_kiic,0.424
+calibrated p50-p99,36.81295166015627,38.81656921386721,Karawang_to_Patimban,rcp85,2030,0.2716,plant_kiic,0.394
+"wider, p50 to p99 + 1 C",36.81295166015627,39.81656921386721,Karawang_to_Priok,rcp45,2050,0.3422,port_tanjung_priok,0.518
+"wider, p50 to p99 + 1 C",36.81295166015627,39.81656921386721,Karawang_to_Priok,rcp85,2050,0.3983,port_tanjung_priok,0.45
+"wider, p50 to p99 + 1 C",36.81295166015627,39.81656921386721,Karawang_to_Priok,rcp85,2030,0.2949,port_tanjung_priok,0.543
+"wider, p50 to p99 + 1 C",36.81295166015627,39.81656921386721,Karawang_to_Patimban,rcp45,2050,0.2432,plant_kiic,0.359
+"wider, p50 to p99 + 1 C",36.81295166015627,39.81656921386721,Karawang_to_Patimban,rcp85,2050,0.2996,plant_kiic,0.386
+"wider, p50 to p99 + 1 C",36.81295166015627,39.81656921386721,Karawang_to_Patimban,rcp85,2030,0.2042,plant_kiic,0.349
+"narrower, p50 + 0.5 to p99",37.31295166015627,38.81656921386721,Karawang_to_Priok,rcp45,2050,0.3838,port_tanjung_priok,0.462
+"narrower, p50 + 0.5 to p99",37.31295166015627,38.81656921386721,Karawang_to_Priok,rcp85,2050,0.5069,port_tanjung_priok,0.38
+"narrower, p50 + 0.5 to p99",37.31295166015627,38.81656921386721,Karawang_to_Priok,rcp85,2030,0.3063,port_tanjung_priok,0.523
+"narrower, p50 + 0.5 to p99",37.31295166015627,38.81656921386721,Karawang_to_Patimban,rcp45,2050,0.2851,plant_kiic,0.384
+"narrower, p50 + 0.5 to p99",37.31295166015627,38.81656921386721,Karawang_to_Patimban,rcp85,2050,0.3955,plant_kiic,0.42
+"narrower, p50 + 0.5 to p99",37.31295166015627,38.81656921386721,Karawang_to_Patimban,rcp85,2030,0.2158,plant_kiic,0.36
+shifted up 1 C,37.81295166015627,39.81656921386721,Karawang_to_Priok,rcp45,2050,0.2438,port_tanjung_priok,0.727
+shifted up 1 C,37.81295166015627,39.81656921386721,Karawang_to_Priok,rcp85,2050,0.3229,port_tanjung_priok,0.555
+shifted up 1 C,37.81295166015627,39.81656921386721,Karawang_to_Priok,rcp85,2030,0.1887,port_tanjung_priok,0.85
+shifted up 1 C,37.81295166015627,39.81656921386721,Karawang_to_Patimban,rcp45,2050,0.1411,port_patimban,0.552
+shifted up 1 C,37.81295166015627,39.81656921386721,Karawang_to_Patimban,rcp85,2050,0.2245,port_patimban,0.357
+shifted up 1 C,37.81295166015627,39.81656921386721,Karawang_to_Patimban,rcp85,2030,0.0898,port_patimban,0.771
+"placeholder (35, 40)",35.0,40.0,Karawang_to_Priok,rcp45,2050,0.425,port_tanjung_priok,0.451
+"placeholder (35, 40)",35.0,40.0,Karawang_to_Priok,rcp85,2050,0.4809,port_tanjung_priok,0.447
+"placeholder (35, 40)",35.0,40.0,Karawang_to_Priok,rcp85,2030,0.3828,port_tanjung_priok,0.438
+"placeholder (35, 40)",35.0,40.0,Karawang_to_Patimban,rcp45,2050,0.3568,port_patimban,0.346
+"placeholder (35, 40)",35.0,40.0,Karawang_to_Patimban,rcp85,2050,0.3893,plant_kiic,0.36
+"placeholder (35, 40)",35.0,40.0,Karawang_to_Patimban,rcp85,2030,0.3385,port_patimban,0.364

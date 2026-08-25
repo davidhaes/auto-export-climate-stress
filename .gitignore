@@ -17,17 +17,23 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# ---- Data. Too large for git, and redistribution terms vary by source. ----
-# The manifests are tracked so the tree can be rebuilt from the original
-# providers; see data/raw/MANIFEST.md.
-data/raw/*
-data/processed/*
-data/aoi/*
-!data/raw/MANIFEST.md
-!data/processed/PROCESSING_LOG.md
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/aoi/.gitkeep
+# ---- Data ----
+# The inputs are tracked, at 3.1 MB in total. They have to be: the WRI Aqueduct
+# Floods v2 public archive was retired in August 2026, so the rasters under
+# data/raw/aqueduct are the only surviving copies the results depend on. A
+# repository holding the code but not those files would describe an analysis
+# nobody could run. Licences permit redistribution for every tracked source;
+# see data/raw/MANIFEST.md for the per-source terms.
+#
+# EM-DAT is the exception. CRED licenses it for use but not for redistribution,
+# and the four files hold its records field for field. They stay out, and
+# data/raw/emdat/README.md gives the query that reproduces them.
+data/raw/emdat/*.csv
+data/raw/emdat/*.xlsx
+data/raw/emdat/*.metadata.json
+
+# Empty scratch directory the Aqueduct fetcher creates
+data/raw/aqueduct/_global_cache/
 
 # ---- Generated run artefacts ----
 # outputs/ is the exploratory layer: charts, maps, the HTML explorer and the

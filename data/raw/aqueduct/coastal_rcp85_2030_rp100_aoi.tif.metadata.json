@@ -1,0 +1,15 @@
+{
+  "dataset_name": "aqueduct_coastal_rcp85_2030",
+  "source": "WRI Aqueduct Floods v2",
+  "source_url": "https://www.wri.org/aqueduct/data",
+  "license": "CC BY 4.0",
+  "access_date": "2026-07-11",
+  "spatial_resolution": "30 arc-seconds (~1 km)",
+  "temporal_coverage": "scenario=rcp85, year=2030, RP=100yr",
+  "preprocessing_steps": "Coastal flood depth (100-year return period storm surge). Future scenarios include subsidence (wtsub); baseline uses no-subsidence convention per Aqueduct v2. Sea level rise drawn from Kopp et al. (2014) 95th percentile probabilistic SLR. Clipped to AOI union with 50 km buffer.",
+  "unit": "meters (flood depth)",
+  "citation_apa": "Ward, P. J., Winsemius, H. C., Kuzma, S., Bierkens, M. F. P., et al. (2020). Aqueduct Floods Methodology. World Resources Institute Technical Note. Coastal SLR per: Kopp, R. E., Horton, R. M., Little, C. M., Mitrovica, J. X., Oppenheimer, M., Rasmussen, D. J., Strauss, B. H., and Tebaldi, C. (2014). Probabilistic 21st and 22nd century sea-level projections at a global network of tide-gauge sites. Earth's Future, 2(8), 383-406.",
+  "citation_bibtex": "@techreport{ward2020aqueduct,\n  author = {Ward, Philip J. and others},\n  title  = {Aqueduct Floods Methodology},\n  institution = {World Resources Institute},\n  year   = {2020}\n}\n@article{kopp2014probabilistic,\n  author = {Kopp, Robert E. and Horton, Radley M. and Little, Christopher M. and Mitrovica, Jerry X. and Oppenheimer, Michael and Rasmussen, D. J. and Strauss, Benjamin H. and Tebaldi, Claudia},\n  title  = {Probabilistic 21st and 22nd century sea-level projections at a global network of tide-gauge sites},\n  journal= {Earth's Future},\n  volume = {2},\n  number = {8},\n  pages  = {383--406},\n  year   = {2014},\n  doi    = {10.1002/2014EF000239}\n}",
+  "file_size_mb": 0.007,
+  "crs": "EPSG:4326"
+}

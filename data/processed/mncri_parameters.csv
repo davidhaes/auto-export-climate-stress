@@ -1,0 +1,4 @@
+parameter,value,source
+vulnerability_plant,0.65,"Huizinga et al. 2017 JRC EUR 28552 EN, Industry-sector depth-damage curve"
+vulnerability_corridor,0.45,Koks et al. 2019 Nat Commun Table 2 road
+vulnerability_port,0.85,Verschuur et al. 2022 Nat Clim Change port disruption

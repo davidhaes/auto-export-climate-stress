@@ -1,0 +1,15 @@
+{
+  "dataset_name": "era5_land_total_precipitation_2024",
+  "source": "Copernicus Climate Data Store, ERA5-Land monthly means",
+  "source_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means",
+  "license": "Copernicus License (free re-use with attribution)",
+  "access_date": "2026-07-11",
+  "spatial_resolution": "0.1 deg (~9 km)",
+  "temporal_coverage": "2024-01 to 2024-12, monthly",
+  "preprocessing_steps": "Bounding box N/W/S/E=(-4.966287228798008, 105.90885213562721, -7.765633808670865, 108.88137933004482), no further processing",
+  "unit": "K for t2m; m for total_precipitation (cumulative)",
+  "citation_apa": "Munoz-Sabater, J. (2019). ERA5-Land monthly averaged data from 1950 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). https://doi.org/10.24381/cds.68d2bb30",
+  "citation_bibtex": "@dataset{munozsabater2019era5land,\n  author = {Munoz-Sabater, Joaquin},\n  title = {ERA5-Land monthly averaged data from 1950 to present},\n  publisher = {Copernicus Climate Change Service (C3S) CDS},\n  year = {2019},\n  doi = {10.24381/cds.68d2bb30}\n}",
+  "file_size_mb": 0.04,
+  "crs": "EPSG:4326"
+}
