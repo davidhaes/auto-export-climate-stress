@@ -17,6 +17,10 @@ class Stage:
     script: str
 
 
+# Analysis only. Manuscript assembly, citation checking and journal formatting
+# live in writing/, which is not part of this repository: they are tools for
+# producing one paper, not for reproducing the analysis. See writing/README.md
+# in a working copy.
 STAGES: list[Stage] = [
     Stage("preflight", "scripts/preflight_check.py"),
     Stage("aoi", "scripts/prepare_aoi.py"),
@@ -54,14 +58,9 @@ STAGES: list[Stage] = [
     Stage("interactive", "scripts/build_interactive.py"),
     Stage("interpret", "scripts/interpret_findings.py"),
     Stage("docs", "scripts/build_docs.py"),
-    Stage("citation_audit", "scripts/audit_citations.py"),
     Stage("figure_audit", "scripts/audit_figures.py"),
     Stage("parameter_register", "scripts/build_parameter_register.py"),
     Stage("deposit_manifest", "scripts/build_deposit_manifest.py"),
-    Stage("manuscript", "scripts/build_manuscript_docx.py"),
-    Stage("table_audit", "scripts/audit_tables.py"),
-    Stage("endnote", "scripts/build_endnote_library.py"),
-    Stage("verify_references", "scripts/verify_references.py"),
 ]
 
 
