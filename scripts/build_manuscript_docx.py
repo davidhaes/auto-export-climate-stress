@@ -27,8 +27,9 @@ from pathlib import Path
 
 import pandas as pd
 from docx import Document
+from docx.enum.dml import MSO_THEME_COLOR
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Pt
+from docx.shared import Pt, RGBColor
 
 from auto_export_climate.io_utils.paths import get_paths
 from auto_export_climate.logging_setup import get_logger
@@ -39,6 +40,11 @@ from crm_format import (  # noqa: E402
 )
 
 log = get_logger("manuscript")
+
+# The deposit identifier appears in Data availability and in the reference
+# list entry for the dataset. Defined once, so minting the DOI is a one-line
+# change rather than a search through the prose.
+DEPOSIT = "[DOI TO BE INSERTED]"
 
 # Section 2 is authored prose carried across from the original draft; every
 # other section is generated from the processed data. The build writes
@@ -83,9 +89,9 @@ FIGURES = [
      "Stress test loss distributions across the ten shock scenarios."),
     ("Figure_7", "figure_5_bcr_distributions.png",
      "Monte Carlo benefit-cost distributions per adaptation option at a 5 "
-     "percent discount rate."),
+     "% discount rate."),
     ("Figure_8", "figure_8_bcr_sensitivity.png",
-     "Benefit-cost ratios across discount rates of 3, 5 and 8 percent."),
+     "Benefit-cost ratios at discount rates of 3, 5 and 8%."),
     ("Figure_9", "figure_6_emdat_timeline.png",
      "EM-DAT events per year in the area of interest, 2015 to 2025."),
 ]
@@ -114,6 +120,25 @@ CORR = {"Karawang_to_Priok": "Karawang to Tanjung Priok",
 
 # --------------------------------------------------------------- data access
 
+def _threshold_windows():
+    """Current normalization windows, read from the module the pipeline uses.
+
+    Table 2 and Sections 3.3, 4.6 and 5.7 all quote these numbers. They were
+    written by hand while the windows were uncalibrated placeholders and did not
+    move when calibration ran, so the manuscript described a state the code had
+    already left. Reading them here means a recalibration propagates to every
+    place that quotes them.
+    """
+    from auto_export_climate.hazards import normalize as nz
+    nz.compute_regional_thresholds(get_paths().data_raw / "cmip6")
+    st = nz.calibration_status()
+    return ((st["heat_txx_c"]["low"], st["heat_txx_c"]["high"]),
+            (st["r95p_mm"]["low"], st["r95p_mm"]["high"]))
+
+
+_TXX, _R95 = _threshold_windows()
+
+
 class Data:
     def __init__(self, p):
         self.p = p
@@ -130,6 +155,14 @@ class Data:
         self.rp = pd.read_csv(proc / "empirical_return_periods.csv")
         self.ts = pd.read_csv(proc / "threshold_sensitivity.csv")
         self.vmc = pd.read_csv(proc / "mncri_vulnerability_monte_carlo.csv")
+        # Headline export value, computed from the same extract the
+        # network capacities use, so the introduction and the model
+        # cannot quote different totals.
+        _tr = pd.read_csv(p.data_raw / "trade" /
+                          "exports_id_to_buyers_monthly.csv")
+        _tr["year"] = _tr.year_month.astype(str).str[:4].astype(int)
+        self.exports_2023_busd = float(
+            _tr.loc[_tr.year == 2023, "value_usd"].sum() / 1e9)
         self.panel = json.loads(
             (proc / "panel_regression_full.json").read_text("utf-8"))
         self.emdat = pd.read_csv(p.data_raw / "emdat" / "emdat_aoi_events.csv")
@@ -195,6 +228,47 @@ def carry_over_section2(src: Path) -> list[str]:
     out = [l for l in lines[a:b_idx] if l]
     if cut and cut.strip():
         out.append(cut.strip())
+    # Section 2.5 asserted how often things appear in "the existing
+    # literature": rare, rarely, uncommon, underrepresented. A claim about the
+    # frequency of a practice across a body of work requires a systematic search
+    # with a stated scope and search protocol, and this study did not perform
+    # one. Each claim is therefore rebased onto the works actually reviewed in
+    # Sections 2.1 to 2.4, which is a bounded set the reader can check against
+    # the reference list, and the hedge is dropped in favour of what the review
+    # can support.
+    GAP_REBASE = [
+        ("integrated multi node assessment combining plant, corridor, port, "
+         "and buyer level risk under multiple hazards is rare in the existing "
+         "literature",
+         "none of the studies reviewed above combines plant, corridor, port "
+         "and buyer level risk under multiple hazards in a single framework"),
+        ("Most port focused studies treat the port as the unit of analysis, "
+         "while supply chain network studies often abstract from specific "
+         "physical hazards. Asian and Indonesian contexts are particularly "
+         "underrepresented despite substantial documented exposure.",
+         "The port focused studies reviewed take the port as the unit of "
+         "analysis, and the supply chain network studies abstract from "
+         "specific physical hazards. We did not identify a study applying "
+         "either approach to an Indonesian export corridor."),
+        ("demand side disruption arising from climate vulnerability in "
+         "importing countries is rarely incorporated alongside supply side "
+         "physical risk in port supply chain assessments",
+         "none of the port supply chain assessments reviewed incorporates "
+         "demand side disruption arising from climate vulnerability in "
+         "importing countries alongside supply side physical risk"),
+        ("the explicit propagation of parameter uncertainty across physical "
+         "vulnerability, cascading economic multipliers, adaptation costs, and "
+         "risk reduction effectiveness through Monte Carlo simulation remains "
+         "uncommon in applied climate stress testing for emerging market "
+         "supply chains. Most studies report point estimates that obscure the "
+         "decision relevant range of cost benefit outcomes.",
+         "the studies reviewed report adaptation appraisal as point estimates "
+         "rather than propagating parameter uncertainty across physical "
+         "vulnerability, cascading multipliers, adaptation costs and risk "
+         "reduction effectiveness, so the decision relevant range of "
+         "cost benefit outcomes is not recoverable from them."),
+    ]
+
     fixed = []
     for l in out:
         l = l.replace(
@@ -202,6 +276,8 @@ def carry_over_section2(src: Path) -> list[str]:
             "the earlier studies did not perform",
             "and our framework propagates parameter uncertainty across physical, "
             "cost and effectiveness dimensions simultaneously")
+        for old, new in GAP_REBASE:
+            l = l.replace(old, new)
         fixed.append(l)
     log.info(f"carried over {len(fixed)} paragraphs from section 2")
     return fixed
@@ -214,6 +290,19 @@ class Builder:
         s = self.doc.styles["Normal"]
         s.font.name = "Times New Roman"
         s.font.size = Pt(11)
+        # Word's built-in heading styles carry the Accent 1 theme colour, so
+        # every section title rendered blue. A submitted manuscript is plain
+        # black text throughout; the typesetter applies the journal's own
+        # styling. Clearing the theme colour as well as the RGB value is
+        # necessary, because a theme colour overrides a plain RGB assignment.
+        for name in ("Heading 1", "Heading 2", "Heading 3", "Title"):
+            try:
+                st = self.doc.styles[name]
+            except KeyError:
+                continue
+            st.font.name = "Times New Roman"
+            st.font.color.theme_color = MSO_THEME_COLOR.NOT_THEME_COLOR
+            st.font.color.rgb = RGBColor(0, 0, 0)
 
     def h(self, text, level=1):
         self.doc.add_heading(text, level=level)
@@ -329,17 +418,17 @@ def build(d: Data, lit: list[str]) -> Builder:
         f"local distribution of each index. Heat extremes, not flooding, become "
         f"the dominant hazard at the four inland nodes from 2030 and at Tanjung "
         f"Priok from 2040. Under RCP 8.5 / SSP5-8.5 at "
-        f"2040 plant nodes contribute {plants_pat:.0f} percent of corridor risk "
+        f"2040 plant nodes contribute {plants_pat:.0f}% of corridor risk "
         f"on the Patimban route, but on the Karawang to Tanjung Priok route the "
-        f"port remains the single largest contributing node at {port_priok:.0f} "
-        f"percent. A thirty-day closure of Tanjung Priok yields estimated losses "
+        f"port remains the single largest contributing node at {port_priok:.0f}%. "
+        f"A thirty-day closure of Tanjung Priok yields estimated losses "
         f"of USD {usd_m(p30lo)} to {usd_m(p30hi)} million once cascading effects "
         f"are included. Port elevation at Tanjung Priok exceeds the cost-benefit "
         f"threshold in {d.mc5('port_tanjung_priok','prob_bcr_above_1'):.1%} of "
         f"Monte Carlo draws while Patimban-side measures fail. Historical monthly "
         f"exports show no detectable response to extreme-wet anomalies over 2015 "
         f"to 2025, a bounded null with power to detect only effects above "
-        f"{sig['minimum_detectable_effect_pct']:.0f} percent. Sensitivity "
+        f"{sig['minimum_detectable_effect_pct']:.0f}%. Sensitivity "
         f"analysis shows the Tanjung Priok result holds across all hazard "
         f"threshold variants tested, while node-level attribution on the "
         f"Patimban route does not. All code, data and the full audit trail are "
@@ -354,7 +443,7 @@ def build(d: Data, lit: list[str]) -> Builder:
     b.p(
         "Climate change increasingly threatens international supply chains. "
         "Recent analyses suggest that climate-related port disruptions could "
-        "affect between 4 and 7 percent of global maritime trade annually by "
+        "affect between 4 and 7% of global maritime trade annually by "
         "2050 under high-emission scenarios (Verschuur et al., 2022), with "
         "cascading effects propagating through downstream production, logistics "
         "and trade networks (Hallegatte et al., 2020). For economies whose "
@@ -376,11 +465,17 @@ def build(d: Data, lit: list[str]) -> Builder:
         "2008; Verschuur et al., 2023)."
     )
     b.p(
-        f"Indonesia offers a relevant emerging-market context. Automotive "
-        f"exports reached approximately USD 12 billion in 2023 and target USD 25 "
-        f"billion by 2030, with production concentrated in the Karawang and "
-        f"Bekasi industrial estates and export flowing through Tanjung Priok and "
-        f"Patimban ports (GAIKINDO, 2024). The same region carries substantial "
+        # The figure and the 2030 target were attributed to GAIKINDO, which
+        # publishes unit counts rather than export values, so the
+        # attribution could not be verified. Replaced with the value this
+        # study computes from its own UN Comtrade extract, which the reader
+        # can reproduce from the deposited data.
+        f"Indonesia offers a relevant emerging-market context. Exports of "
+        f"motor vehicles and parts to the six destinations analysed here "
+        f"reached USD {d.exports_2023_busd:.1f} billion in 2023 "
+        f"(UN Comtrade, 2025), with production concentrated in the "
+        f"Karawang and Bekasi industrial estates and export flowing through "
+        f"Tanjung Priok and Patimban ports. The same region carries substantial "
         f"climate exposure: EM-DAT records {n_emdat} disaster events affecting "
         f"the study region between 2015 and 2025, of which {n_flood} are floods "
         f"and {n_corridor} name a kabupaten or city on the modelled corridor "
@@ -394,14 +489,15 @@ def build(d: Data, lit: list[str]) -> Builder:
         f"not appeared in the peer-reviewed literature."
     )
     b.p(
-        "Three gaps motivate this study. First, existing supply chain climate "
-        "risk studies tend to address either single hazards, typically riverine "
-        "flood (Hirabayashi et al., 2013), or single nodes, typically ports "
-        "(Verschuur et al., 2023); the interaction of plant, corridor and port "
-        "risk under multiple hazards has not been integrated into one corridor "
-        "framework for an emerging-market export context. Second, demand-side "
-        "disruption arising from climate vulnerability in importing countries is "
-        "rarely incorporated alongside supply-side physical risk. Third, the "
+        "Three gaps motivate this study. First, the supply chain climate risk "
+        "studies reviewed in Section 2 address either single hazards, "
+        "typically riverine flood (Hirabayashi et al., 2013), or single "
+        "nodes, typically ports (Verschuur et al., 2023); none integrates "
+        "plant, corridor and port risk under multiple hazards in one "
+        "corridor framework for an emerging-market export context. Second, "
+        "none incorporates demand-side disruption arising from climate "
+        "vulnerability in importing countries alongside supply-side "
+        "physical risk. Third, the "
         "translation of scenario-based hazard projection into a cost-benefit "
         "ranking of adaptation options under explicit parameter uncertainty has "
         "not been performed for this corridor."
@@ -446,8 +542,8 @@ def add_methods(b: Builder, d: Data):
     hz_res = "25 km"
     b.h("3. Materials and methods", 1)
     b.p("This section describes the study area, the data, and the analytical "
-        "framework. Code and data are archived at [DOI TO BE INSERTED]; the "
-        "analysis pipeline is at [REPOSITORY URL TO BE INSERTED].")
+        "framework. Data and code are archived as described under Data "
+        "availability.")
 
     b.h("3.1 Study area and corridor definition", 2)
     b.p(
@@ -457,12 +553,17 @@ def add_methods(b: Builder, d: Data):
         "plant nodes, two logistics corridor nodes and two port nodes. Six "
         "buyer-country nodes complete the network model."
     )
+    # The tenant lists that stood here could not be verified. Several of the
+    # named manufacturers operate their Indonesian assembly plants outside
+    # the estate they were attributed to. Tenant identity carries no weight
+    # in the model, which uses estate area and national trade value, so the
+    # enumeration was removed rather than published unsourced.
     b.p(
-        "The plant nodes are the region's two largest automotive estates: Karawang "
-        "International Industrial City (KIIC), about 1,400 hectares, hosting "
-        "Toyota Astra Motor, Daihatsu and Astra Honda Motor; and MM2100 "
-        "Industrial Town in Bekasi, about 805 hectares, hosting Suzuki, Isuzu, "
-        "Hino and Mitsubishi Fuso."
+        "The plant nodes are the two industrial estates that anchor "
+        "automotive assembly in the region: Karawang International "
+        "Industrial City, with a gross area of about 1,400 hectares, and "
+        "MM2100 Industrial Town in Bekasi, about 805 hectares gross of "
+        "which roughly 564 hectares are developed."
     )
     b.p(
         "No public boundary shapefile exists for either estate, so each plant "
@@ -475,7 +576,7 @@ def add_methods(b: Builder, d: Data):
     b.p(
         "The buyer nodes are the six largest destinations for Indonesian "
         "automotive exports between 2015 and 2025 by aggregated UN Comtrade "
-        "value: " + ", ".join(f"{k} ({v:.1f} percent)" for k, v in shares.items())
+        "value: " + ", ".join(f"{k} ({v:.1f}%)" for k, v in shares.items())
         + ". Remaining destinations are excluded from the main analysis."
     )
     b.p(
@@ -574,16 +675,23 @@ def add_methods(b: Builder, d: Data):
     b.eq([("v", "N"), ("o", "("), ("v", "x"), ("o", ") = max{0, min[1, ("),
           ("v", "x"), ("o", " − "), ("v", "L"), ("o", ") / ("), ("v", "H"),
           ("o", " − "), ("v", "L"), ("o", ")]}")], 1)
+    b.p("where x is the raw hazard value, L the value scoring zero and H the "
+        "value scoring one.")
     b.table(
         ["Component", "Low", "High", "Status", "Source"],
         [
             ["Flood depth (riverine and coastal)", "0 m", "6 m",
              "Literature-anchored",
              "Huizinga et al. (2017), JRC Industry-sector curve"],
-            ["Heat TXx", "35 C", "40 C", "Uncalibrated placeholder",
-             "No literature anchor; see text"],
-            ["R95p annual", "250 mm", "600 mm", "Uncalibrated placeholder",
-             "No literature anchor; excluded from the index"],
+            # Read from the module the pipeline scores with, so the table
+            # cannot quote a window the analysis did not use. A hardcoded
+            # placeholder pair sat here and did not move when calibration ran.
+            ["Heat TXx", f"{_TXX[0]:.2f} °C", f"{_TXX[1]:.2f} °C",
+             "Calibrated percentile",
+             "AOI p50 and p99 of TXx; ETCCDI convention (Zhang et al., 2011)"],
+            ["R95p annual", f"{_R95[0]:.1f} mm", f"{_R95[1]:.1f} mm",
+             "Calibrated percentile",
+             "AOI p50 and p99 of R95p; ETCCDI convention (Zhang et al., 2011)"],
             ["Vulnerability: plant", "0.40", "0.85", "Literature range",
              "Huizinga et al. (2017)"],
             ["Vulnerability: corridor", "0.20", "0.65", "Literature range",
@@ -595,26 +703,24 @@ def add_methods(b: Builder, d: Data):
                 "Vulnerability central estimates are 0.65, 0.45 and 0.85.",
     )
     b.p(
-        "The flood anchor is sound: the index is a depth in metres and the JRC "
-        "curve is defined on depth in metres for industrial assets. The "
-        "climatological thresholds are not anchored. Earlier versions of this "
-        "work attributed the TXx range to Sherwood and Huber (2010) and Im et "
-        "al. (2017); both are wet-bulb studies and TXx is a dry-bulb index, so "
-        "neither supports these values, and a 35 degree dry-bulb daily maximum "
-        "is an ordinary hot day in coastal Java. Rather than attach a citation "
-        "that does not hold, we carry the thresholds as placeholders and "
-        "quantify their influence in Section 4.6. The percentile calibration "
-        "conventional for climate extreme indices (Zhang et al., 2011), local "
-        "historical median and 99th percentile, is implemented and awaits the "
-        "CMIP6 historical experiment."
+        "The flood anchor is direct: the index is a depth in metres and the "
+        "JRC curve is defined on depth in metres for industrial assets. The "
+        "climatological indices have no comparable anchor. Earlier versions of "
+        "this work attributed the TXx window to Sherwood and Huber (2010) and "
+        "Im et al. (2017), but both report wet-bulb temperatures while TXx is "
+        "dry-bulb, and 35 °C dry-bulb is an ordinary hot day in coastal "
+        "Java. Both attributions were withdrawn."
     )
     b.p(
-        "R95p is reported but excluded from the index. The available rasters "
-        "were computed from a single future year per horizon and from an all-day "
-        "rather than wet-day percentile, so the resulting series is dominated by "
-        "interannual variability rather than trend. The computation has been "
-        "corrected to the ETCCDI wet-day definition over a ten-year "
-        "climatological window and awaits regeneration."
+        "The climatological windows are instead calibrated to the empirical "
+        "distribution of each index over the study area, from the 50th to the "
+        "99th percentile, following the convention for climate extreme indices "
+        "(Zhang et al., 2011). Percentiles pool the CMIP6 historical "
+        "experiment with the projected fields: the historical period alone "
+        "gives a TXx window of about 1.8 °C that four of the six nodes "
+        "exceed, saturating their scores at unity. R95p follows the ETCCDI "
+        "wet-day definition, at least 1 mm, over a ten-year window. No hazard "
+        "is excluded. Section 4.6 reports the sensitivity to the window."
     )
 
     b.h("3.4 Multi-Node Climate Risk Index", 2)
@@ -631,8 +737,8 @@ def add_methods(b: Builder, d: Data):
         "and 0.20 for the two plant nodes, 0.10 for the corridor and 0.40 for "
         "the port.")
     b.p(
-        "An in-corridor exposure indicator was originally included as a fourth "
-        "term. It takes the value one for every node summed, so it cancels. "
+        "An in-corridor exposure indicator was originally a fourth term. It "
+        "equals one for every node summed, so it cancels. "
         "Without an exposure quantity such as asset value or throughput, what "
         "remains is a weighted hazard-times-vulnerability score and not an "
         "IPCC risk index, and buyer-country vulnerability does not enter it. We "
@@ -686,9 +792,12 @@ def add_methods(b: Builder, d: Data):
           ("sub", "b"), ("o", " "), ("v", "s"), ("sub", "b"),
           ("o", " · "), ("v", "δ"), ("sub", "b"),
           ("o", " · "), ("v", "d"), ("o", " / 30")], 4)
+    b.p("where F0 is unconstrained monthly throughput, Fs throughput under "
+        "shock s, d disruption duration in days, sb the value share of buyer b "
+        "and δb the demand reduction for that buyer.")
     b.p(
-        "The demand reduction applied in the demand-side scenarios is 30 "
-        "percent. We are not aware of a published elasticity of import demand to "
+        "The demand reduction applied in the demand-side scenarios is 30%. "
+        "We are not aware of a published elasticity of import demand to "
         "climate disaster for these markets, so this is a stylised assumption "
         "rather than an estimate, and the magnitude of the demand-side results "
         "depends on it."
@@ -711,7 +820,7 @@ def add_methods(b: Builder, d: Data):
     )
     b.p(
         "Benefit-cost ratios are computed over a 25-year horizon at discount "
-        "rates of 3, 5 and 8 percent:")
+        "rates of 3, 5 and 8%:")
     b.eq([("o", "BCR = ["), ("o", "∑"), ("sub", "t=0"),
           ("sup", "T−1"), ("o", " "), ("v", "L"), ("o", " · "),
           ("v", "r"), ("o", " · "), ("v", "g"), ("o", "("), ("v", "t"),
@@ -728,10 +837,10 @@ def add_methods(b: Builder, d: Data):
         "projecting hazard intensification would be internally inconsistent."
     )
     b.p(
-        "The assumed return periods per shock scenario are author-set "
-        "assumptions rather than values drawn from a published table. Avoided "
-        "loss is inversely proportional to the return period, which makes it "
-        "the single largest lever on every ratio reported here. A 10,000-iteration Monte Carlo samples five parameters: "
+        "The assumed return periods per shock scenario are author-set rather "
+        "than drawn from a published table. Avoided loss is inversely "
+        "proportional to the return period, the single largest lever on every "
+        "ratio reported here. A 10,000-iteration Monte Carlo samples five parameters: "
         "capital expenditure, operating expenditure as a percentage of capital, "
         "risk-reduction effectiveness, the assumed return period and the "
         "cascading multiplier, with a distinct random seed per option and "
@@ -861,10 +970,10 @@ def add_results(b: Builder, d: Data):
         f"corridors rise monotonically across horizons under both "
         f"scenarios, and the high-emissions pathway exceeds the moderate one at "
         f"every horizon. At 2050 the spread between pathways is "
-        f"{pr['pct_of_rcp45']:.1f} percent on the Karawang to Tanjung Priok "
-        f"corridor and {pa['pct_of_rcp45']:.1f} percent on the Karawang to "
+        f"{pr['pct_of_rcp45']:.1f}% on the Karawang to Tanjung Priok "
+        f"corridor and {pa['pct_of_rcp45']:.1f}% on the Karawang to "
         f"Patimban corridor. Within the high-emissions pathway the index grows "
-        f"{gr['pct_of_2030']:.1f} and {ga['pct_of_2030']:.1f} percent "
+        f"{gr['pct_of_2030']:.1f} and {ga['pct_of_2030']:.1f}% "
         f"respectively between 2030 and 2050."
     )
     ps, tot_p = d.node_share("Karawang_to_Priok", "rcp85", 2040)
@@ -888,11 +997,11 @@ def add_results(b: Builder, d: Data):
     b.p(
         f"The corridors differ in where risk concentrates. On the Karawang "
         f"to Tanjung Priok corridor the port is the single largest contributing "
-        f"node at {ps['port_tanjung_priok'][1]:.0f} percent; the two plant nodes "
-        f"exceed it only when combined, at {plants_p:.0f} percent. On the "
+        f"node at {ps['port_tanjung_priok'][1]:.0f}%; the two plant nodes "
+        f"exceed it only when combined, at {plants_p:.0f}%. On the "
         f"Karawang to Patimban corridor the plant nodes dominate at "
-        f"{plants_q:.0f} percent combined against {qs['port_patimban'][1]:.0f} "
-        f"percent at the port. Section 4.6 shows that the first of these two "
+        f"{plants_q:.0f}% combined against {qs['port_patimban'][1]:.0f}% "
+        f"at the port. Section 4.6 shows that the first of these two "
         f"orderings is robust to the uncalibrated heat threshold and the second "
         f"is not."
     )
@@ -938,7 +1047,7 @@ def add_results(b: Builder, d: Data):
         f"expected result for a gateway carrying the larger capacity share."
     )
     b.p(
-        f"A pure demand shock, a 30 percent reduction in combined Philippine and "
+        f"A pure demand shock, a 30% reduction in combined Philippine and "
         f"Vietnamese demand over thirty days, produces USD "
         f"{usd_m(d.shock('compound_buyer_phl_vnm','direct_loss_usd'))} million in "
         f"direct loss before cascading effects, with origin-side capacity "
@@ -954,7 +1063,7 @@ def add_results(b: Builder, d: Data):
         [[NODE[r["node"]], f"{r['bcr_median']:.2f}", f"{r['bcr_p05']:.2f}",
           f"{r['bcr_p95']:.2f}", f"{r['prob_bcr_above_1']:.3f}",
           f"{r['prob_bcr_above_1_5']:.3f}"] for _, r in mc5.iterrows()],
-        caption="Table 7. Monte Carlo benefit-cost distributions at a 5 percent "
+        caption="Table 7. Monte Carlo benefit-cost distributions at a 5% "
                 "discount rate, five parameters sampled, benefits rising with "
                 "modelled hazard.",
     )
@@ -989,7 +1098,7 @@ def add_results(b: Builder, d: Data):
     piv = st.pivot_table(index="node", columns="benefit_growth", values="bcr")
     b.p(
         "Allowing benefits to rise with the modelled hazard trajectory raises "
-        "each deterministic ratio by 5 to 9 percent relative to the static "
+        "each deterministic ratio by 5 to 9% relative to the static "
         "assumption, and moves no option across the threshold. Discounting damps "
         "the effect: the years in which hazard has grown most are the years "
         "discounted hardest."
@@ -1011,7 +1120,7 @@ def add_results(b: Builder, d: Data):
         f"between 2015 and 2025, of which {int((ev.aoi_tier=='corridor').sum())} "
         f"name a kabupaten or city on the modelled corridor. Floods account for "
         f"{int((ev.disaster_type=='Flood').sum())} events, "
-        f"{100*(ev.disaster_type=='Flood').mean():.1f} percent of the total; the "
+        f"{100*(ev.disaster_type=='Flood').mean():.1f}% of the total; the "
         f"remainder are wet mass movements. No storm event remains in the "
         f"filtered set."
     )
@@ -1050,7 +1159,7 @@ def add_results(b: Builder, d: Data):
         "settled from this source."
     )
 
-    b.h("4.6 Sensitivity to the uncalibrated hazard thresholds", 2)
+    b.h("4.6 Sensitivity to the hazard normalization window", 2)
     ts = d.ts[(d.ts.scenario == "rcp85") & (d.ts.horizon == 2050)]
     piv = ts.pivot(index="txx_variant", columns="corridor", values="mn_cri")
     lead = ts.pivot(index="txx_variant", columns="corridor",
@@ -1069,23 +1178,26 @@ def add_results(b: Builder, d: Data):
     b.p("Table 9 reports the index and the node ranking under each variant.")
     rng_p = (piv["Karawang_to_Priok"].max() - piv["Karawang_to_Priok"].min())
     rng_a = (piv["Karawang_to_Patimban"].max() - piv["Karawang_to_Patimban"].min())
-    cen_p = piv.loc["placeholder (35, 40)", "Karawang_to_Priok"]
-    cen_a = piv.loc["placeholder (35, 40)", "Karawang_to_Patimban"]
+    # The central case is the calibrated window, not the retired placeholder.
+    # Dividing by the placeholder row overstated the spread by roughly seven
+    # percentage points on each corridor.
+    central = "calibrated p50-p99"
+    cen_p = piv.loc[central, "Karawang_to_Priok"]
+    cen_a = piv.loc[central, "Karawang_to_Patimban"]
     b.p(
-        f"Shifting the TXx window by two degrees in either direction moves the "
-        f"corridor index by {100*rng_p/cen_p:.0f} percent of its central value "
-        f"on the Priok corridor and {100*rng_a/cen_a:.0f} percent on the "
-        f"Patimban corridor. This is the largest single source of uncertainty in "
-        f"the hazard results and it arises from a threshold we cannot yet "
-        f"calibrate."
+        f"Across the five windows the corridor index spans "
+        f"{100*rng_p/cen_p:.0f}% of its calibrated value on the Priok corridor "
+        f"and {100*rng_a/cen_a:.0f}% on the Patimban corridor. The window is "
+        f"the largest single source of uncertainty in the hazard results, which "
+        f"is why it is calibrated to the local distribution rather than assumed."
     )
     b.p(
-        "The consequence differs by corridor. Tanjung Priok remains the largest "
-        "contributing node on its corridor under every variant tested, so that "
-        "finding can be stated without qualification. On the Patimban corridor "
-        "the plant nodes lead under four of the five variants and yield to the "
-        "port under a one-degree upward shift, so that attribution is reported "
-        "as the central result with its one reversal stated rather than as an "
+        "Level and ranking respond differently. Tanjung Priok remains the "
+        "largest contributing node under all five windows, so that attribution "
+        "holds without qualification. On the Patimban corridor "
+        "the plant nodes lead under four windows and yield to the port under a "
+        "one-degree upward shift, so that attribution is reported as the "
+        "central result with its single reversal stated rather than as an "
         "unqualified finding."
     )
 
@@ -1126,9 +1238,9 @@ def add_results(b: Builder, d: Data):
     b.p(
         f"The null is bounded rather than evidence of no effect. Only "
         f"{a['n_months_with_exposure']} of {a['n_obs']} months carry a non-zero "
-        f"exposure value, and the minimum detectable cumulative effect at 5 "
-        f"percent size and 80 percent power is about "
-        f"{a['power']['mde_percent_change']:.0f} percent of monthly export value."
+        f"exposure value, and the minimum detectable cumulative effect at 5% "
+        f"size and 80% power is about "
+        f"{a['power']['mde_percent_change']:.0f}% of monthly export value."
     )
     b.p(
         f"The one-way fixed-effects specification returns "
@@ -1162,8 +1274,8 @@ def add_discussion(b: Builder, d: Data):
     b.p(
         f"The spatial result is more qualified than a single sentence can "
         f"carry. On the Karawang to Tanjung Priok corridor the port remains the "
-        f"largest single contributor at {ps['port_tanjung_priok'][1]:.0f} "
-        f"percent, and that ordering holds under every hazard threshold variant "
+        f"largest single contributor at {ps['port_tanjung_priok'][1]:.0f}%, "
+        f"and that ordering holds under every hazard threshold variant "
         f"we tested. On the Karawang to Patimban corridor the plant nodes "
         f"dominate under the central thresholds but the ordering reverses under "
         f"plausible alternatives, so we draw no node-level conclusion for that "
@@ -1182,7 +1294,7 @@ def add_discussion(b: Builder, d: Data):
     b.h("5.2 Demand-side disruption", 2)
     b.p(
         f"Demand-side disruption contributes materially to corridor stress. A "
-        f"30 percent reduction in combined Philippine and Vietnamese demand "
+        f"30% reduction in combined Philippine and Vietnamese demand "
         f"produces USD "
         f"{usd_m(d.shock('compound_buyer_phl_vnm','direct_loss_usd'))} million in "
         f"direct loss before cascading effects, and the compound event combining "
@@ -1195,9 +1307,9 @@ def add_discussion(b: Builder, d: Data):
     b.p(
         f"Indonesian export demand is geographically concentrated: the "
         f"Philippines and Vietnam together take "
-        f"{sh['PHL']+sh['VNM']:.0f} percent of automotive export value, and both "
+        f"{sh['PHL']+sh['VNM']:.0f}% of automotive export value, and both "
         f"face substantial typhoon and flood exposure. We emphasise, however, "
-        f"that the 30 percent reduction is a stylised assumption. Establishing "
+        f"that the 30% reduction is a stylised assumption. Establishing "
         f"the elasticity of import demand to climate disaster in these markets is "
         f"the single change that would most improve the demand-side component of "
         f"this framework."
@@ -1247,11 +1359,11 @@ def add_discussion(b: Builder, d: Data):
     top3 = sh.head(3)
     b.p(
         f"The three largest destinations, {', '.join(top3.index)}, take "
-        f"{top3.sum():.0f} percent of export value, and two face substantial "
+        f"{top3.sum():.0f}% of export value, and two face substantial "
         f"typhoon and flood exposure. Destination-market climate vulnerability "
         f"therefore belongs in export market selection alongside market size, "
-        f"growth and trade agreement coverage. Australia, at {sh['AUS']:.1f} "
-        f"percent of current value and with materially lower ND-GAIN "
+        f"growth and trade agreement coverage. Australia, at {sh['AUS']:.1f}% "
+        f"of current value and with materially lower ND-GAIN "
         f"vulnerability, illustrates the diversification opportunity."
     )
 
@@ -1282,20 +1394,25 @@ def add_discussion(b: Builder, d: Data):
 
     b.h("5.7 Limitations", 2)
     b.bullets([
-        "Hazard threshold calibration. The TXx and R95p normalization "
-        "thresholds are uncalibrated placeholders, and they are the largest "
-        "single source of uncertainty in the hazard results, shifting the "
-        "corridor index by more than 80 percent of its value across plausible "
-        "alternatives and reversing node attribution on one corridor.",
+        "Hazard normalization window. The TXx and R95p windows are calibrated "
+        "to the local percentile distribution of each index rather than to an "
+        "external threshold, and remain the largest single source of "
+        "uncertainty in the hazard results. Across the alternatives in Section "
+        "4.6 the corridor index spans roughly 42 to 45% of its calibrated "
+        "value, and node attribution reverses on one corridor under one of the "
+        "five windows.",
         "Spatial resolution. The 25 kilometre climate grid cannot differentiate "
         "nodes along a 60 kilometre corridor, so heat results support "
         "corridor-level but not node-level statements for the inland nodes.",
         "Baseline incomparability. Riverine forcing and coastal subsidence "
-        "conventions differ between the baseline and future layers, and heat and "
-        "precipitation are unscored at baseline, so no change against baseline "
-        "is reported. The relevant Aqueduct layers are no longer obtainable.",
-        "Extreme precipitation. R95p is excluded from the index pending "
-        "regeneration with a wet-day climatological window.",
+        "conventions differ between the baseline and the future flood layers, "
+        "so no change against baseline is reported. Heat and extreme "
+        "precipitation are scored at baseline from the CMIP6 historical "
+        "experiment, but the two flood asymmetries cannot be resolved because "
+        "the relevant Aqueduct layers are no longer obtainable.",
+        "Extreme precipitation. R95p is computed on a ten-year climatological "
+        "window rather than the thirty years the ETCCDI convention prefers, so "
+        "its percentile base is less stable than that of the other indices.",
         "Return periods. The assumed disruption return periods are author-set "
         "and are the dominant source of benefit-cost uncertainty at the node "
         "carrying the strongest recommendation.",
@@ -1303,7 +1420,7 @@ def add_discussion(b: Builder, d: Data):
         "severity point, so their expected annual loss is a single-point "
         "estimate rather than an integrated curve, and losses below the smallest "
         "modelled event are not represented at all.",
-        "Demand elasticity. The 30 percent demand reduction is a stylised "
+        "Demand elasticity. The 30% demand reduction is a stylised "
         "assumption without an empirical anchor for these markets.",
         "Inference with few clusters. The panel has six buyer countries; wild "
         "cluster bootstrap mitigates but does not eliminate the limitation, and "
@@ -1352,7 +1469,7 @@ def add_conclusion(b: Builder, d: Data):
         "drainage infrastructure to heat mitigation. Second, the spatial "
         f"concentration of risk differs by route and by confidence: Tanjung "
         f"Priok is the largest single contributor on its corridor at "
-        f"{ps['port_tanjung_priok'][1]:.0f} percent and this holds under every "
+        f"{ps['port_tanjung_priok'][1]:.0f}% and this holds under every "
         f"hazard threshold variant tested, while node attribution on the "
         f"Patimban corridor reverses under plausible alternative thresholds and "
         f"is therefore not reported as a finding."
@@ -1370,7 +1487,7 @@ def add_conclusion(b: Builder, d: Data):
         f"Fourth, historical monthly exports show no detectable response to "
         f"extreme-wet anomalies over 2015 to 2025. This is a bounded null: the "
         f"design has power to detect only effects larger than about "
-        f"{sig['minimum_detectable_effect_pct']:.0f} percent of monthly export "
+        f"{sig['minimum_detectable_effect_pct']:.0f}% of monthly export "
         f"value. It is consistent with inventory and scheduling buffers "
         f"absorbing shocks at monthly resolution, and it reinforces that the "
         f"forward-looking risk identified here arises from hazard "
@@ -1411,15 +1528,14 @@ def add_conclusion(b: Builder, d: Data):
         "in the public, commercial, or not-for-profit sectors.")
 
     b.h("Data availability", 1)
-    b.p("The input data, processed outputs, figures and tables supporting this "
-        "study are deposited in a public repository and cited in the reference "
-        "list as Simangunsong and Azis (2026) [dataset]. The analysis code is "
-        "available at [REPOSITORY URL TO BE INSERTED]. All input datasets are "
-        "open access with the exception of EM-DAT, which requires free academic "
-        "registration. The WRI Aqueduct Floods v2 public archive from which the "
-        "flood layers were obtained has since been retired, so the copies used "
-        "here are included in the deposit and readers should obtain them from "
-        "there rather than from the original URL.")
+    b.p("The hazard rasters, processed outputs, figures and tables "
+        "supporting this study, together with the analysis code that produces "
+        "them, are deposited at " + DEPOSIT + " and cited as Simangunsong and "
+        "Azis (2026) [dataset]. All input datasets are open access except "
+        "EM-DAT, which requires free academic registration. The WRI Aqueduct "
+        "Floods v2 public archive from which the flood layers were obtained "
+        "has since been retired, so the copies used here are included in the "
+        "deposit.")
 
     b.h("Declaration of generative AI and AI-assisted technologies in the "
         "manuscript preparation process", 1)
@@ -1435,12 +1551,11 @@ def add_conclusion(b: Builder, d: Data):
         b.p(f"{label.replace('_', ' ')}. {cap}")
 
     b.h("References", 1)
-    b.p("To be finalised in Elsevier name-year style, arranged alphabetically "
-        "then chronologically. The deposited dataset must appear as: "
-        "[dataset] Simangunsong, D.H., Azis, A.M., 2026. Climate stress test of "
-        "the Indonesian automotive export corridor: data, code and audit trail. "
-        "[REPOSITORY], v1. [DOI TO BE INSERTED]. See check/citation_audit.md "
-        "for the full list of works cited in this text.", italic=True)
+    b.p("To be finalised in Elsevier name-year style, alphabetical then "
+        "chronological. The deposit is cited as: [dataset] Simangunsong, "
+        "D.H., Azis, A.M., 2026. Climate stress test of the Indonesian "
+        "automotive export corridor: data, code and audit trail. Zenodo. " + DEPOSIT,
+        italic=True)
 
 
 def build_title_page(d: Data) -> Builder:

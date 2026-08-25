@@ -59,6 +59,8 @@ STAGES: list[Stage] = [
     Stage("parameter_register", "scripts/build_parameter_register.py"),
     Stage("deposit_manifest", "scripts/build_deposit_manifest.py"),
     Stage("manuscript", "scripts/build_manuscript_docx.py"),
+    Stage("table_audit", "scripts/audit_tables.py"),
+    Stage("endnote", "scripts/build_endnote_library.py"),
 ]
 
 

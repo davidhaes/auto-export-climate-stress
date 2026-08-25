@@ -58,6 +58,11 @@ trash/
 # notes/README.md in a working copy. ----
 notes/
 
+# ---- Audit reports ----
+# check/ regenerates from the current state on every pipeline run, so a copy in
+# version control is a snapshot that starts going stale immediately.
+check/
+
 # ---- The paper itself ----
 # submission/ holds the manuscript, title page and highlights prepared for the
 # journal, and manuscript/source holds the authored prose the build reads. This

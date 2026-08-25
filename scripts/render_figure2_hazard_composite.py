@@ -27,7 +27,10 @@ x = np.arange(len(nodes_order))
 width = 0.38
 
 fig, ax = plt.subplots(figsize=(9, 5.5), dpi=300)
-b1 = ax.bar(x - width/2, base_vals, width, label="Baseline (see note)",
+# A legend entry reading "(see note)" points at a note that is no longer in
+# the image, and a legend label should name the series, not instruct the
+# reader. The caveat lives in the caption.
+b1 = ax.bar(x - width/2, base_vals, width, label="Baseline",
             color=pal.SCENARIO["baseline"], edgecolor=pal.INK, linewidth=0.8)
 b2 = ax.bar(x + width/2, fut_vals, width, label="RCP 8.5 / SSP5-8.5 at 2050",
             color=pal.SCENARIO["rcp85"], edgecolor=pal.INK, linewidth=0.8)
