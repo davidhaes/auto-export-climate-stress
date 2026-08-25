@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import sys
 
+import matplotlib.lines as mlines
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -43,23 +44,39 @@ def main() -> int:
     future = df[df["scenario"] != "baseline"]
     baseline = df[df["scenario"] == "baseline"].set_index("corridor")["mn_cri"]
 
-    ymax = max(future["mn_cri"].max(), baseline.max()) * 1.18
+    ymax = max(future["mn_cri"].max(), baseline.max()) * 1.26
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), dpi=300, sharey=True)
 
     for ax, (key, label) in zip(axes, CORRIDORS):
         sub = future[future["corridor"] == key]
+        b = float(baseline.loc[key])
         for scn, scn_label, color, marker, ls in SERIES:
             d = sub[sub["scenario"] == scn].sort_values("horizon")
             ax.plot(d["horizon"], d["mn_cri"], color=color, marker=marker,
                     markersize=9, linewidth=2.0, linestyle=ls, label=scn_label,
                     markeredgecolor=pal.INK, markeredgewidth=0.8)
+            # This figure replaced a table printing the same twelve values, so
+            # every point carries its number. The high pathway labels above its
+            # markers and the low pathway below, which separates the two series
+            # where they converge. Near the baseline rule that default would put
+            # the text on the rule, so there the label is placed on the far side
+            # of the marker instead.
+            for xh, yv in zip(d["horizon"], d["mn_cri"]):
+                above = scn == "rcp85"
+                if abs(yv - b) < 0.045:
+                    above = yv > b
+                ax.annotate(f"{yv:.3f}", (xh, yv),
+                            textcoords="offset points",
+                            xytext=(0, 11 if above else -15),
+                            ha="center", fontsize=8.5, color=color,
+                            fontweight="bold", zorder=12,
+                            bbox=dict(boxstyle="round,pad=0.18",
+                                      facecolor="white", edgecolor="none",
+                                      alpha=0.85))
 
-        b = float(baseline.loc[key])
         ax.axhline(b, color=pal.GRID, linewidth=1.2, linestyle=(0, (4, 3)),
                    zorder=1)
-        ax.text(2050, b, f" baseline {b:.3f}", color="#555555", fontsize=8,
-                va="bottom", ha="right")
 
         ax.set_title(label, fontsize=11, fontweight="bold")
         ax.set_xlabel("Horizon (year)", fontsize=10)
@@ -67,8 +84,12 @@ def main() -> int:
         ax.set_ylim(0, ymax)
         ax.grid(linestyle=":", alpha=0.5)
         ax.set_axisbelow(True)
-        ax.legend(loc="upper left", fontsize=9, frameon=True,
-                  edgecolor=pal.FRAME)
+        handles, labels = ax.get_legend_handles_labels()
+        handles.append(mlines.Line2D([], [], color=pal.GRID, linewidth=1.2,
+                                     linestyle=(0, (4, 3))))
+        labels.append(f"Baseline {b:.3f}, reference only")
+        ax.legend(handles, labels, loc="upper left", fontsize=8.5,
+                  frameon=True, edgecolor=pal.FRAME)
 
     axes[0].set_ylabel("Multi-Node Climate Risk Index", fontsize=10)
     # Explanatory text lives in the manuscript caption, not burned into

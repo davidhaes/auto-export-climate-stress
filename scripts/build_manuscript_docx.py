@@ -63,38 +63,72 @@ HIGHLIGHT_BULLETS = [
     "Tanjung Priok port is the largest single risk contributor on its corridor",
     "Port elevation passes benefit-cost in 99.5% of Monte Carlo draws",
     "A 30-day port closure implies USD 1.2-2.6 billion in estimated losses",
-    "Node attribution is shown to hinge on an uncalibrated heat threshold",
+    "Node attribution on one corridor hinges on the heat threshold window",
 ]
 
 
-# Figure files in manuscript/figures/, renumbered for this version. Each is
-# submitted as a separate file per the journal's artwork instructions; captions
-# below are reproduced in the manuscript and count toward the word limit.
-FIGURES = [
-    ("Figure_1", "figure_1_studyarea.png",
+# Figure files in manuscript/figures/. Each is submitted as a separate file per
+# the journal's artwork instructions; the captions below are reproduced in the
+# manuscript and count toward the word limit.
+#
+# Position in this list is the figure number. Nothing anywhere hardcodes one, so
+# adding or removing a figure renumbers the caption, the in-text reference and
+# the submitted filename together. The same holds for TABLE_ORDER below. Three
+# items were removed when the duplicated table-figure pairs were resolved, and
+# hand-renumbering the cross-references would have been the likeliest place in
+# this build to introduce a silent error.
+FIGURE_SPECS = [
+    ("studyarea", "figure_1_studyarea.png",
      "Study area. Estate footprints are area-equivalent discs, ports "
      "0.04-degree envelopes, corridors 1 km buffers. " + MAP_NOTE),
-    ("Figure_2", "figure_2_corridor_graph.png",
+    ("corridor_graph", "figure_2_corridor_graph.png",
      "Corridor network. Edge width tracks monthly capacity; plant capacity "
      "is a node constraint shown on the node."),
-    ("Figure_3", "figure_2_hazard_composite.png",
+    ("hazard_composite", "figure_2_hazard_composite.png",
      "Worst-of hazard score per node, baseline against RCP 8.5 / SSP5-8.5 "
      "at 2050. The gap is not a climate signal (Section 3.2.2)."),
-    ("Figure_4", "figure_3_mncri_temporal.png",
-     "MN-CRI by corridor, scenario and horizon. The baseline line is a "
-     "reference level, not a trajectory point."),
-    ("Figure_5", "figure_7_node_contribution.png",
-     "Node contribution to corridor MN-CRI under RCP 8.5 / SSP5-8.5 at 2040."),
-    ("Figure_6", "figure_4_stress_distributions.png",
-     "Stress test loss distributions across the ten shock scenarios."),
-    ("Figure_7", "figure_5_bcr_distributions.png",
+    ("mncri_temporal", "figure_3_mncri_temporal.png",
+     "MN-CRI by corridor, scenario and horizon, labelled at every point. The "
+     "baseline is a reference level, not a trajectory point."),
+    ("bcr_distributions", "figure_5_bcr_distributions.png",
      "Monte Carlo benefit-cost distributions per adaptation option at a 5 "
      "% discount rate."),
-    ("Figure_8", "figure_8_bcr_sensitivity.png",
+    ("bcr_sensitivity", "figure_8_bcr_sensitivity.png",
      "Benefit-cost ratios at discount rates of 3, 5 and 8%."),
-    ("Figure_9", "figure_6_emdat_timeline.png",
+    ("emdat_timeline", "figure_6_emdat_timeline.png",
      "EM-DAT events per year in the area of interest, 2015 to 2025."),
 ]
+
+# Table numbering, by declaration order, for exactly the same reason as the
+# figures. The MN-CRI table was removed: Figure 4 now carries a value label at
+# every point, so the table repeated it without adding anything, and Elsevier
+# asks authors not to duplicate table data in a figure.
+TABLE_ORDER = [
+    "sources",          # data sources
+    "thresholds",       # normalization windows and vulnerability factors
+    "hazard",           # dominant hazard per node
+    "decomposition",    # node contribution to corridor index
+    "stress",           # stress test loss estimates
+    "bcr",              # Monte Carlo benefit-cost distributions
+    "returnperiods",    # empirical return periods from EM-DAT
+    "sensitivity",      # sensitivity to the TXx window
+    "panel",            # historical-exposure regressions
+]
+
+
+def T(key: str) -> int:
+    """Number of the named table."""
+    return TABLE_ORDER.index(key) + 1
+
+
+def F(key: str) -> int:
+    """Number of the named figure."""
+    return next(i for i, (k, _, _) in enumerate(FIGURE_SPECS, 1) if k == key)
+
+
+# Kept for the callers that iterate figures for captions and file export.
+FIGURES = [(f"Figure_{i}", fname, cap)
+           for i, (_key, fname, cap) in enumerate(FIGURE_SPECS, 1)]
 
 KEYWORDS = [
     "climate adaptation",
@@ -521,9 +555,9 @@ def build(d: Data, lit: list[str]) -> Builder:
         "multipliers, infrastructure vulnerability factors, adaptation costs, "
         "effectiveness and assumed return periods through Monte Carlo "
         "simulation, producing probability distributions of benefit-cost ratios. "
-        "Third, we quantify how far the conclusions depend on the assumptions "
-        "that remain uncalibrated, and report which findings survive that test "
-        "and which do not. Fourth, we translate the results into differentiated "
+        "Third, we quantify how far the conclusions depend on the normalization "
+        "window and on the author-set parameters, and report which findings "
+        "survive that test and which do not. Fourth, we translate the results into differentiated "
         "implications for financial regulators, export coordination agencies and "
         "infrastructure operators."
     )
@@ -548,7 +582,8 @@ def add_methods(b: Builder, d: Data):
     b.h("3.1 Study area and corridor definition", 2)
     b.p(
         "The study covers the Indonesian automotive export corridor in "
-        "northwest Java (Fig. 1). Six corridor nodes are organised into two "
+        f"northwest Java (Fig. {F('studyarea')}). Six corridor nodes are "
+        f"organised into two "
         "routes: two "
         "plant nodes, two logistics corridor nodes and two port nodes. Six "
         "buyer-country nodes complete the network model."
@@ -587,7 +622,8 @@ def add_methods(b: Builder, d: Data):
     )
 
     b.h("3.2 Data sources", 2)
-    b.p("Table 1 summarises the sources. Two caveats apply across the hazard "
+    b.p(f"Table {T('sources')} summarises the sources. Two caveats apply "
+        f"across the hazard "
         "layers and are developed below: a scenario-labelling issue, and a "
         "baseline that is not comparable with the projection horizons.")
     b.table(
@@ -615,7 +651,7 @@ def add_methods(b: Builder, d: Data):
             ["OpenStreetMap / Nominatim", "OpenStreetMap contributors", "Point",
              "Facility centroids", "Queried at runtime, values pinned"],
         ],
-        caption="Table 1. Data sources.",
+        caption=f"Table {T('sources')}. Data sources.",
     )
 
     b.h("3.2.1 Scenario labelling", 3)
@@ -671,7 +707,7 @@ def add_methods(b: Builder, d: Data):
         "cannot be told apart from a measured absence of hazard."
     )
     b.p("Raw values are normalised to the unit interval by a piecewise linear "
-        "map with thresholds L and H given in Table 2:")
+        f"map with thresholds L and H given in Table {T('thresholds')}:")
     b.eq([("v", "N"), ("o", "("), ("v", "x"), ("o", ") = max{0, min[1, ("),
           ("v", "x"), ("o", " − "), ("v", "L"), ("o", ") / ("), ("v", "H"),
           ("o", " − "), ("v", "L"), ("o", ")]}")], 1)
@@ -699,7 +735,8 @@ def add_methods(b: Builder, d: Data):
             ["Vulnerability: port", "0.65", "0.95", "Literature range",
              "Verschuur et al. (2022); Aerts et al. (2014)"],
         ],
-        caption="Table 2. Normalization thresholds and vulnerability factors. "
+        caption=f"Table {T('thresholds')}. Normalization thresholds and "
+                f"vulnerability factors. "
                 "Vulnerability central estimates are 0.65, 0.45 and 0.85.",
     )
     b.p(
@@ -760,7 +797,8 @@ def add_methods(b: Builder, d: Data):
     b.p(
         "The supply chain is a directed graph with plant, corridor, port and "
         "buyer nodes, implemented in NetworkX (Hagberg et al., 2008) and shown "
-        "in Fig. 2. Plant capacity comes from the 95th percentile of observed "
+        f"in Fig. {F('corridor_graph')}. Plant capacity comes from the 95th "
+        f"percentile of observed "
         "monthly national export value, split between the estates in proportion "
         "to published gross area. The 95th percentile is used rather than the "
         "maximum so that one exceptional month does not set capacity, and rather "
@@ -917,8 +955,10 @@ def add_results(b: Builder, d: Data):
     dom50 = d.dominant("rcp85", 2050).set_index("node")
     b.p(
         "Heat extremes are the dominant hazard at the four inland nodes from 2030 "
-        "onward under both scenarios, and at Tanjung Priok from 2040 (Table 3, "
-        "Fig. 3). Coastal flood remains the leading hazard at Patimban port "
+        f"onward under both scenarios, and at Tanjung Priok from 2040 "
+        f"(Table {T('hazard')}, "
+        f"Fig. {F('hazard_composite')}). Coastal flood remains the leading "
+        f"hazard at Patimban port "
         "throughout. The reordering is therefore broad rather than "
         "plant-specific, but it is not universal."
     )
@@ -926,7 +966,8 @@ def add_results(b: Builder, d: Data):
         ["Node", "Dominant hazard, RCP 8.5 / SSP5-8.5 at 2050", "Score"],
         [[NODE[n], r.hazard.replace("_", " "), f"{r.score:.3f}"]
          for n, r in dom50.iterrows()],
-        caption="Table 3. Dominant hazard and worst-of score per node at 2050.",
+        caption=f"Table {T('hazard')}. Dominant hazard and worst-of score per "
+                f"node at 2050.",
     )
     b.p(
         f"At Tanjung Priok the heat score of {dom50.loc['port_tanjung_priok'].score:.3f} "
@@ -952,21 +993,13 @@ def add_results(b: Builder, d: Data):
     )
 
     b.h("4.2 Multi-Node Climate Risk Index", 2)
-    rows = []
-    for corr in ["Karawang_to_Priok", "Karawang_to_Patimban"]:
-        rows.append([CORR[corr]] + [f"{d.m(corr, s, h):.3f}"
-                                    for s in ("rcp45", "rcp85")
-                                    for h in (2030, 2040, 2050)])
-    b.table(
-        ["Corridor", "RCP4.5 2030", "2040", "2050", "RCP8.5 2030", "2040", "2050"],
-        rows,
-        caption="Table 4. MN-CRI by corridor, scenario and horizon. Baseline "
-                "values are omitted; see Section 3.2.2.",
-    )
+    # The table that stood here printed the same twelve values Figure 4 plots.
+    # The figure now labels every point, so the table added nothing.
     pr, pa = spread["Karawang_to_Priok"], spread["Karawang_to_Patimban"]
     gr, ga = growth85["Karawang_to_Priok"], growth85["Karawang_to_Patimban"]
     b.p(
-        f"Table 4 and Fig. 4 give the index by corridor, scenario and horizon. Both "
+        f"Fig. {F('mncri_temporal')} gives the index by corridor, scenario and "
+        f"horizon, labelled at every point. Both "
         f"corridors rise monotonically across horizons under both "
         f"scenarios, and the high-emissions pathway exceeds the moderate one at "
         f"every horizon. At 2050 the spread between pathways is "
@@ -988,10 +1021,12 @@ def add_results(b: Builder, d: Data):
           f"{qs[n][1]:.0f}%" if n in qs else "-"]
          for n in ["plant_kiic", "plant_mm2100", "corridor_priok",
                    "corridor_patimban", "port_tanjung_priok", "port_patimban"]],
-        caption="Table 5. Node contribution to corridor MN-CRI, RCP 8.5 / "
+        caption=f"Table {T('decomposition')}. Node contribution to corridor "
+                f"MN-CRI, RCP 8.5 / "
                 "SSP5-8.5 at 2040.",
     )
-    b.p("Table 5 and Fig. 5 decompose the index by node at the 2040 horizon.")
+    b.p(f"Table {T('decomposition')} decomposes the index by node at the "
+        f"2040 horizon.")
     plants_p = sum(v[1] for k, v in ps.items() if k.startswith("plant"))
     plants_q = sum(v[1] for k, v in qs.items() if k.startswith("plant"))
     b.p(
@@ -1002,7 +1037,8 @@ def add_results(b: Builder, d: Data):
         f"Karawang to Patimban corridor the plant nodes dominate at "
         f"{plants_q:.0f}% combined against {qs['port_patimban'][1]:.0f}% "
         f"at the port. Section 4.6 shows that the first of these two "
-        f"orderings is robust to the uncalibrated heat threshold and the second "
+        f"orderings is robust to the choice of heat normalization window and the "
+        f"second "
         f"is not."
     )
     v = d.vmc[(d.vmc.scenario == "rcp85") & (d.vmc.horizon == 2050)]
@@ -1030,12 +1066,14 @@ def add_results(b: Builder, d: Data):
           f"{r['estimated_loss_p05']/1e6:,.0f}",
           f"{r['estimated_loss_p95']/1e6:,.0f}"]
          for _, r in s.iterrows()],
-        caption="Table 6. Stress test loss estimates with cascading multiplier "
+        caption=f"Table {T('stress')}. Stress test loss estimates with "
+                f"cascading multiplier "
                 "uncertainty.",
     )
     p30 = d.shock("port_priok_close_30d")
     b.p(
-        f"Table 6 and Fig. 6 report the ten shock scenarios. Baseline throughput is "
+        f"Table {T('stress')} reports the ten shock scenarios. Baseline "
+        f"throughput is "
         f"USD "
         f"{d.stress.throughput_baseline_usd_month.iloc[0]/1e6:,.0f} million per "
         f"month. The most severe modelled shock is a thirty-day closure of "
@@ -1063,13 +1101,15 @@ def add_results(b: Builder, d: Data):
         [[NODE[r["node"]], f"{r['bcr_median']:.2f}", f"{r['bcr_p05']:.2f}",
           f"{r['bcr_p95']:.2f}", f"{r['prob_bcr_above_1']:.3f}",
           f"{r['prob_bcr_above_1_5']:.3f}"] for _, r in mc5.iterrows()],
-        caption="Table 7. Monte Carlo benefit-cost distributions at a 5% "
+        caption=f"Table {T('bcr')}. Monte Carlo benefit-cost distributions at "
+                f"a 5% "
                 "discount rate, five parameters sampled, benefits rising with "
                 "modelled hazard.",
     )
     e = d.eal.set_index("node")
     b.p(
-        "Table 7 and Fig. 7 give the benefit-cost distributions, and Fig. 8 shows "
+        f"Table {T('bcr')} and Fig. {F('bcr_distributions')} give the "
+        f"benefit-cost distributions, and Fig. {F('bcr_sensitivity')} shows "
         "them across discount rates. Expected annual loss per "
         "node ranges from USD "
         f"{e.expected_annual_loss_usd.min()/1e6:.1f} million at "
@@ -1128,10 +1168,12 @@ def add_results(b: Builder, d: Data):
         ["Severity tier", "Events", "Empirical return period (yr)"],
         [[r["tier"].replace("_", " "), int(r["n_events"]),
           f"{r['empirical_rp_yr']:.2f}"] for _, r in d.rp.iterrows()],
-        caption="Table 8. Empirical return periods from EM-DAT severity tiers.",
+        caption=f"Table {T('returnperiods')}. Empirical return periods from "
+                f"EM-DAT severity tiers.",
     )
     b.p(
-        "Table 8 stratifies the events by severity and Fig. 9 shows their annual "
+        f"Table {T('returnperiods')} stratifies the events by severity and "
+        f"Fig. {F('emdat_timeline')} shows their annual "
         "distribution. The empirical return periods differ from the assumed ones "
         "by one to two orders of magnitude, an unresolved discrepancy rather "
         "than corroboration. The two are not directly comparable: the "
@@ -1172,10 +1214,12 @@ def add_results(b: Builder, d: Data):
           f"{piv.loc[idx,'Karawang_to_Patimban']:.3f}",
           NODE[lead.loc[idx, "Karawang_to_Patimban"]]]
          for idx in piv.index],
-        caption="Table 9. Sensitivity of MN-CRI and node ranking to the TXx "
+        caption=f"Table {T('sensitivity')}. Sensitivity of MN-CRI and node "
+                f"ranking to the TXx "
                 "normalization window, RCP 8.5 / SSP5-8.5 at 2050.",
     )
-    b.p("Table 9 reports the index and the node ranking under each variant.")
+    b.p(f"Table {T('sensitivity')} reports the index and the node ranking "
+        f"under each variant.")
     rng_p = (piv["Karawang_to_Priok"].max() - piv["Karawang_to_Priok"].min())
     rng_a = (piv["Karawang_to_Patimban"].max() - piv["Karawang_to_Patimban"].min())
     # The central case is the calibrated window, not the retired placeholder.
@@ -1219,11 +1263,12 @@ def add_results(b: Builder, d: Data):
         + [["C. One-way FE (comparison)", c["variable"], f"{c['estimate']:.3f}",
             f"{c['std_error']:.3f}", f"{c['p_value']:.3f}"]
            for c in cspec["coefficients"]],
-        caption="Table 10. Historical-exposure regressions. Specifications B "
+        caption=f"Table {T('panel')}. Historical-exposure regressions. "
+                f"Specifications B "
                 "and C use wild cluster bootstrap p values.",
     )
     b.p(
-        f"Table 10 reports all three specifications. "
+        f"Table {T('panel')} reports all three specifications. "
         f"No detectable association is found between Indonesian extreme-wet "
         f"anomalies and monthly automotive export value over 2015 to 2025 once "
         f"year and month-of-year effects are absorbed. The cumulative response "
@@ -1285,10 +1330,10 @@ def add_discussion(b: Builder, d: Data):
     b.p(
         "Two limits bound these statements. The NEX-GDDP grid cannot resolve the "
         "inland corridor, so heat scores there are not independent "
-        "measurements; and the normalization thresholds for both "
-        "climate-extreme indices are uncalibrated, contributing more "
-        "uncertainty than any other single choice in the hazard chain. Both are "
-        "addressable with the CMIP6 historical experiment."
+        "measurements. And although the normalization windows for both "
+        "climate-extreme indices are calibrated to the local distribution of "
+        "each index, the choice of window still contributes more uncertainty "
+        "than any other single decision in the hazard chain."
     )
 
     b.h("5.2 Demand-side disruption", 2)
@@ -1620,12 +1665,20 @@ def main() -> int:
     fig_src = p.root / "manuscript" / "figures"
     fig_dst = out_dir / "figures"
     fig_dst.mkdir(parents=True, exist_ok=True)
+    wanted = set()
     for label, fname, _ in FIGURES:
         src = fig_src / fname
         if not src.exists():
             log.warning(f"{fname} missing; run the figure stages first")
             continue
         shutil.copy2(src, fig_dst / f"{label}.png")
+        wanted.add(f"{label}.png")
+    # Removing a figure leaves its file behind, and a stale Figure_8.png in the
+    # upload folder is a file the journal would receive with no caption to match.
+    for old in sorted(fig_dst.glob("Figure_*.png")):
+        if old.name not in wanted:
+            old.unlink()
+            log.info(f"removed {old.name}, no longer a figure in this version")
     log.info(f"wrote {dest.name}, {TITLE_PAGE}, {HIGHLIGHTS}, "
              f"{len(FIGURES)} figure files")
     log.info(f"word count: body {wc['body']} + captions {wc['captions']} = "

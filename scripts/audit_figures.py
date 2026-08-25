@@ -50,19 +50,12 @@ FIGURES = {
     "figure_3_mncri_temporal.png": (
         "render_figure3_mncri_temporal.py",
         ["data/processed/mncri_by_corridor.csv"]),
-    "figure_4_stress_distributions.png": (
-        "render_figure4_stress_distributions.py",
-        ["data/processed/stress_test_simulation.csv"]),
     "figure_5_bcr_distributions.png": (
         "render_figure5_bcr_distributions.py",
         ["data/processed/adaptation_bcr_monte_carlo.csv"]),
     "figure_6_emdat_timeline.png": (
         "render_figure6_emdat_timeline.py",
         ["data/raw/emdat/emdat_aoi_events.csv"]),
-    "figure_7_node_contribution.png": (
-        "render_figure7_node_contribution.py",
-        ["data/processed/mncri_decomposition_Karawang_to_Priok.csv",
-         "data/processed/mncri_decomposition_Karawang_to_Patimban.csv"]),
     "figure_8_bcr_sensitivity.png": (
         "render_figure8_bcr_sensitivity.py",
         ["data/processed/adaptation_bcr_monte_carlo.csv"]),
@@ -183,14 +176,6 @@ def check_values(root: Path) -> list[dict]:
                            for r in top.loc[idx].itertuples()),
     })
 
-    st = pd.read_csv(proc / "stress_test_simulation.csv")
-    w = st.loc[st.estimated_loss_usd.idxmax()]
-    rows.append({
-        "figure": "figure_4_stress_distributions.png",
-        "quantity": "largest modelled loss",
-        "value": f"{w['shock']} USD {w['estimated_loss_usd']/1e6:,.0f} M",
-    })
-
     mc = pd.read_csv(proc / "adaptation_bcr_monte_carlo.csv")
     m5 = mc[mc.discount_rate == 0.05]
     rows.append({
@@ -216,19 +201,6 @@ def check_values(root: Path) -> list[dict]:
                   f"{int(ev.start_year.min())}-{int(ev.start_year.max())}"),
     })
 
-    shares = []
-    for corr in ("Karawang_to_Priok", "Karawang_to_Patimban"):
-        d = pd.read_csv(proc / f"mncri_decomposition_{corr}.csv")
-        d = d[(d.scenario == "rcp85") & (d.horizon == 2040)]
-        tot = d.contribution.sum()
-        top_node = d.loc[d.contribution.idxmax()]
-        shares.append(f"{corr.split('_')[-1]}: {top_node['node']} "
-                      f"{100*top_node.contribution/tot:.0f}%")
-    rows.append({
-        "figure": "figure_7_node_contribution.png",
-        "quantity": "largest node at RCP8.5 2040",
-        "value": "; ".join(shares),
-    })
     return rows
 
 
