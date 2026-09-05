@@ -6,7 +6,7 @@ Every metric the pipeline produces: what it means, how it is bounded, and where 
 
 ## Hazard score, per node and hazard type
 
-Dimensionless on [0, 1]. Piecewise linear from the raw hazard value, `N(x) = max{0, min[1, (x - L) / (H - L)]}`, with the windows below.
+Dimensionless on [0, 1]. Piecewise linear from the raw hazard value, `N(x) = min[1, max(0, (x - L) / (H - L))]`, with the windows below.
 
 | Hazard | Low (score 0) | High (score 1) | Anchor |
 |---|---|---|---|
