@@ -6,6 +6,8 @@ import numpy as np
 from auto_export_climate.io_utils.paths import get_paths
 from auto_export_climate.viz import palette as pal
 
+pal.use_manuscript_style()
+
 p = get_paths()
 hz = pd.read_csv(p.data_processed / "hazard_scores.csv")
 
@@ -48,7 +50,7 @@ ax.set_xticklabels(node_labels, rotation=20, ha="right", fontsize=9)
 ax.set_ylim(0, 1.10)
 ax.axhline(0.5, color=pal.GRID, linestyle=":", linewidth=0.8, alpha=0.7)
 ax.text(len(nodes_order) - 0.5, 0.51, "Moderate hazard (0.5)",
-        fontsize=7, color="#666666", ha="right")
+        fontsize=8, color="#666666", ha="right")
 ax.legend(loc="upper right", frameon=True, fontsize=9, edgecolor=pal.FRAME)
 ax.grid(axis="y", linestyle=":", alpha=0.5)
 ax.set_axisbelow(True)

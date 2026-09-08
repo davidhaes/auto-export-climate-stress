@@ -31,6 +31,10 @@ import contextily as cx
 from auto_export_climate.io_utils.paths import get_paths
 
 
+from auto_export_climate.viz.palette import use_manuscript_style
+
+use_manuscript_style()
+
 # ---- Color palette (colorblind-safe, Okabe-Ito) ----
 COLOR_PLANT = "#0072B2"
 COLOR_CORRIDOR = "#E69F00"

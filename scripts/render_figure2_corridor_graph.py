@@ -27,6 +27,8 @@ log = get_logger("fig2")
 
 from auto_export_climate.viz import palette as pal
 
+pal.use_manuscript_style()
+
 COLOR = dict(pal.NODE)
 
 LABEL = {

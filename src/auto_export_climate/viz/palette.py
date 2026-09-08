@@ -104,3 +104,27 @@ def custom_risk_cmap(name: str = "risk"):
     return LinearSegmentedColormap.from_list(
         name, ["#FFF7EC", "#FDD9A6", ORANGE, VERMILLION, "#7F2704"]
     )
+
+
+def use_manuscript_style() -> None:
+    """Fonts for figures submitted to the journal.
+
+    The artwork guidelines ask for a sans-serif face, "it is best to use
+    Helvetica or Arial", lettering of about 8 to 12 point, and minimal
+    variation of type size inside one illustration. Matplotlib's default is
+    DejaVu Sans, which is sans-serif but is not one of the two named faces.
+    """
+    import matplotlib as mpl
+
+    mpl.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        "font.size": 9,
+        "axes.titlesize": 10,
+        "axes.labelsize": 10,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
+        "legend.fontsize": 9,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+    })

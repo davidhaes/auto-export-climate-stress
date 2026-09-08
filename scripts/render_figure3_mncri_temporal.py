@@ -28,6 +28,8 @@ from auto_export_climate.io_utils.paths import get_paths
 from auto_export_climate.logging_setup import get_logger
 from auto_export_climate.viz import palette as pal
 
+pal.use_manuscript_style()
+
 log = get_logger("fig_mncri")
 
 CORRIDORS = [("Karawang_to_Priok", "Karawang to Tanjung Priok"),
@@ -48,7 +50,7 @@ def main() -> int:
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), dpi=300, sharey=True)
 
-    for ax, (key, label) in zip(axes, CORRIDORS):
+    for i, (ax, (key, label)) in enumerate(zip(axes, CORRIDORS)):
         sub = future[future["corridor"] == key]
         b = float(baseline.loc[key])
         for scn, scn_label, color, marker, ls in SERIES:
@@ -78,7 +80,9 @@ def main() -> int:
         ax.axhline(b, color=pal.GRID, linewidth=1.2, linestyle=(0, (4, 3)),
                    zorder=1)
 
-        ax.set_title(label, fontsize=11, fontweight="bold")
+        # "Figure parts should be denoted by lowercase letters (a, b, c)."
+        ax.set_title(f"{'ab'[i]} {label}", fontsize=11,
+                     fontweight="bold", loc="left")
         ax.set_xlabel("Horizon (year)", fontsize=10)
         ax.set_xticks([2030, 2040, 2050])
         ax.set_ylim(0, ymax)

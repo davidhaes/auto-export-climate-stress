@@ -6,6 +6,8 @@ import numpy as np
 from auto_export_climate.io_utils.paths import get_paths
 from auto_export_climate.viz import palette as pal
 
+pal.use_manuscript_style()
+
 p = get_paths()
 df = pd.read_csv(p.data_raw / "emdat" / "emdat_aoi_events.csv")
 
